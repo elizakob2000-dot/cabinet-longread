@@ -34,7 +34,5 @@
     var a = e.target.closest && e.target.closest('a[href*="variant="]');
     var m = a && /variant=([a-z]+)/.exec(a.getAttribute('href'));
     if (m) M.set('variant', m[1]);
-    var r = e.target.closest && e.target.closest('[data-reset]');
-    if (r) { M.reset(); location.href = 'index.html'; }
   });
 })();

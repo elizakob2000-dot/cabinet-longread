@@ -136,11 +136,6 @@
 .more--main:hover { background: var(--on-lime); color: var(--lime); }
 .more-row { margin-top: var(--space-lg); }
 
-/* подвал: «Начать путь заново» */
-.foot__reset { padding: 0; min-height: 32px; background: none; border: 0; color: var(--night-ink); font: inherit; text-decoration: underline; text-underline-offset: 0.25em; cursor: pointer; }
-.foot__reset:hover { color: var(--lime); }
-.foot__bottom { flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); }
-
 /* разделы страниц в шапке: выпадают при наведении и с клавиатуры */
 .nav__item { position: relative; display: flex; align-items: center; }
 .subnav {
