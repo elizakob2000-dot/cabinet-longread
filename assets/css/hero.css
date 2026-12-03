@@ -72,10 +72,10 @@
   display: block;
   width: 100%;
   height: auto;
-  filter: drop-shadow(0 12px 12px oklch(25% 0.006 120 / 0.2)) drop-shadow(0 2px 3px oklch(25% 0.006 120 / 0.22));
-}
-@media (prefers-color-scheme: dark) {
-  .thing img { filter: drop-shadow(0 12px 12px oklch(0% 0 0 / 0.5)) drop-shadow(0 2px 3px oklch(0% 0 0 / 0.5)); }
+  max-width: 100%;
+  object-fit: contain;
+  image-rendering: auto;
+  filter: none;
 }
 .thing span {
   display: block;
