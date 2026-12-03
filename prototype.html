@@ -143,6 +143,16 @@
 @media(max-width:1050px){.cc-app{grid-template-columns:205px minmax(0,1fr)}.cc-main{padding:20px}.cc-metrics{grid-template-columns:repeat(2,1fr)}.cc-grid{grid-template-columns:1fr}.cc-side{padding:19px 12px}.cc-teamgrid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:700px){.cc-section{padding:24px 0}.cc-intro{display:block}.cc-app{width:100%;display:block;min-height:0;border-radius:18px}.cc-side{padding:12px 12px 10px;position:relative}.cc-brand{padding:0 3px 10px}.cc-client,.cc-navlabel,.cc-sidebottom{display:none}.cc-nav{display:flex;overflow:auto;gap:4px}.cc-nav button{white-space:nowrap;padding:8px 9px;font-size:9px}.cc-nav .cc-ico{font-size:12px}.cc-main{padding:15px 11px 22px}.cc-topbar{margin-bottom:18px}.cc-search input{width:125px}.cc-profile b,.cc-profile small{display:none}.cc-pagehead{align-items:flex-start;flex-direction:column}.cc-date{display:none}.cc-metrics{gap:7px}.cc-metric{padding:11px;min-height:90px}.cc-metric strong{font-size:22px}.cc-card{padding:13px;border-radius:14px}.cc-overview{align-items:flex-start}.cc-milestones{gap:2px}.cc-mile b{font-size:7px}.cc-approval{grid-template-columns:85px 1fr;gap:10px}.cc-preview{min-height:85px}.cc-teamgrid{grid-template-columns:1fr 1fr}.cc-settingsrow{align-items:flex-start;flex-direction:column}.cc-swatches{flex-wrap:wrap}}
 @media(max-width:390px){.cc-topbar{align-items:flex-start}.cc-search input{width:105px}.cc-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.cc-projects button{font-size:9px;padding:7px 9px}}
+
+.cc-agency-field{min-width:0;flex:1}
+.cc-agency-field input{width:100%;min-width:92px;max-width:145px;border:0;border-bottom:1px dashed #85877f;background:transparent;color:#f5f5f1;padding:5px 2px;font:800 10px/1.3 Manrope,Arial,sans-serif;letter-spacing:.04em;outline:none}
+.cc-agency-field input::placeholder{color:#c6c8c0;opacity:1;font-weight:600;letter-spacing:0}
+.cc-agency-field input:focus{border-bottom:1px solid var(--cc-accent);background:#30322e}
+.cc-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.cc-contact-note{display:block;color:#777a73;font-size:8px;margin-top:8px}
+.cc-nav button,[data-cc-project],.cc-btn,.cc-iconbtn,.cc-swatch{cursor:pointer}
+.cc-nav button:focus-visible,[data-cc-project]:focus-visible,.cc-btn:focus-visible,.cc-iconbtn:focus-visible{outline:2px solid var(--cc-accent);outline-offset:3px}
+
 </style>
 </head>
 <body data-page="prototype">
@@ -188,36 +198,33 @@
 
 <section class="section cc-section" id="proto">
  <div class="container cc-container">
-  <div class="cc-intro">
-   <div><h2>Личный кабинет клиента</h2><p>Все проекты, материалы, согласования и актуальные статусы в одном пространстве. Выберите проект, чтобы посмотреть его рабочую область.</p></div>
-  </div>
-  <div class="cc-app" id="ccApp">
+<div class="cc-app" id="ccApp">
    <aside class="cc-side">
-    <div class="cc-brand"><span class="cc-mark">↗</span><span class="cc-brandname">NOVA</span><span class="cc-brandsep">×</span><span class="cc-agency">ВОСХОД</span></div>
+    <div class="cc-brand"><span class="cc-mark">↗</span><span class="cc-brandname">NOVA</span><span class="cc-brandsep">×</span><label class="cc-agency-field"><span class="cc-sr-only">Название рекламного агентства</span><input id="ccAgencyName" type="text" maxlength="32" placeholder="Название агентства" aria-label="Введите название своего рекламного агентства" title="Введите название рекламного агентства — оно появится рядом с названием клиента"></label></div>
     <div class="cc-client"><small>КЛИЕНТСКИЙ АККАУНТ</small><strong>ООО «Север Медиа»</strong></div>
     <div class="cc-navlabel">Рабочее пространство</div>
     <nav class="cc-nav" aria-label="Разделы личного кабинета">
-     <button class="active" data-cc-nav="overview"><span class="cc-ico">▦</span>Обзор</button>
-     <button data-cc-nav="timeline"><span class="cc-ico">◷</span>Этапы проекта</button>
-     <button data-cc-nav="materials"><span class="cc-ico">▤</span>Материалы</button>
-     <button data-cc-nav="approvals"><span class="cc-ico">✓</span>Согласования <span class="cc-count" id="ccApprovalCount">2</span></button>
-     <button data-cc-nav="budget"><span class="cc-ico">₽</span>Бюджет</button>
-     <button data-cc-nav="team"><span class="cc-ico">♧</span>Команда</button>
-     <button data-cc-nav="history"><span class="cc-ico">↺</span>История</button>
-     <button data-cc-nav="settings"><span class="cc-ico">⚙</span>Оформление</button>
+     <button class="active" data-cc-nav="overview" title="Открывает сводку: готовность, сроки, бюджет и последние обновления"><span class="cc-ico">▦</span>Обзор</button>
+     <button data-cc-nav="timeline" title="Показывает этапы проекта, сроки и текущий прогресс"><span class="cc-ico">◷</span>Этапы проекта</button>
+     <button data-cc-nav="materials" title="Здесь можно просматривать и скачивать файлы проекта"><span class="cc-ico">▤</span>Материалы</button>
+     <button data-cc-nav="approvals" title="Откройте материалы, оставьте комментарий или утвердите результат"><span class="cc-ico">✓</span>Согласования <span class="cc-count" id="ccApprovalCount">2</span></button>
+     <button data-cc-nav="budget" title="Показывает согласованный бюджет и распределение расходов"><span class="cc-ico">₽</span>Бюджет</button>
+     <button data-cc-nav="team" title="Контакты участников команды проекта"><span class="cc-ico">♧</span>Команда</button>
+     <button data-cc-nav="history" title="Хронология действий и изменений по проекту"><span class="cc-ico">↺</span>История</button>
+     <button data-cc-nav="settings" title="Выберите готовую схему или задайте собственный акцентный цвет"><span class="cc-ico">⚙</span>Оформление</button>
     </nav>
     <div class="cc-sidebottom"><div class="cc-manager"><div class="cc-avatar">АК</div><div><b>Анна Крылова</b><small>Ваш менеджер</small></div></div></div>
    </aside>
    <div class="cc-main">
     <div class="cc-topbar"><span class="cc-crumb">Клиентский портал&nbsp; / &nbsp;<b id="ccCrumb">Обзор</b></span><div class="cc-topactions">
-     <label class="cc-search"><input id="ccSearch" type="search" placeholder="Поиск по кабинету" aria-label="Поиск по кабинету"></label>
-     <button class="cc-iconbtn" id="ccNotifications" aria-label="Уведомления">♧<i class="cc-dot"></i></button>
+     <label class="cc-search"><input id="ccSearch" title="Введите название раздела и нажмите Enter, чтобы перейти к нему" type="search" placeholder="Поиск по кабинету" aria-label="Поиск по кабинету"></label>
+     <button class="cc-iconbtn" id="ccNotifications" title="Посмотреть последние уведомления по проекту" aria-label="Уведомления">♧<i class="cc-dot"></i></button>
      <div class="cc-profile"><div class="cc-avatar">ЕМ</div><div><b>Екатерина Морозова</b><small>Представитель клиента</small></div></div>
     </div></div>
     <div class="cc-projects" id="ccProjects">
-     <button data-cc-project="campaign" class="active"><i></i>Рекламная кампания</button>
-     <button data-cc-project="brand"><i></i>Сайт для бренда</button>
-     <button data-cc-project="rebrand"><i></i>Ребрендинг</button>
+     <button data-cc-project="campaign" title="Переключиться на демонстрационный проект «Рекламная кампания»" class="active"><i></i>Рекламная кампания</button>
+     <button data-cc-project="brand" title="Переключиться на демонстрационный проект «Сайт для бренда»"><i></i>Сайт для бренда</button>
+     <button data-cc-project="rebrand" title="Переключиться на демонстрационный проект «Ребрендинг»"><i></i>Ребрендинг</button>
     </div>
     <section class="cc-page active" data-cc-page="overview">
      <div class="cc-pagehead"><div><div class="cc-eyebrow">Рабочее пространство</div><h3 id="ccTitle">Рекламная кампания</h3><p id="ccSubtitle">Запуск сезонной кампании · Москва, 2026</p></div><div class="cc-date">Обновлено: <b>сегодня, 14:32</b></div></div>
@@ -230,7 +237,7 @@
      <div class="cc-grid">
       <div>
        <div class="cc-card"><div class="cc-cardhead"><h4>Статус проекта</h4><span class="cc-status" id="ccStatus">В работе</span></div>
-        <div class="cc-overview"><div class="cc-thumb"></div><div class="cc-info"><h5 id="ccProjectCard">Рекламная кампания</h5><p id="ccProjectMeta">NOVA × ВОСХОД · Договор № 24/06-26</p></div></div>
+        <div class="cc-overview"><div class="cc-thumb"></div><div class="cc-info"><h5 id="ccProjectCard">Рекламная кампания</h5><p id="ccProjectMeta">NOVA · Договор № 24/06-26</p></div></div>
         <div class="cc-progress"><span id="ccProgressBar" style="width:68%"></span></div><div class="cc-progressmeta"><span>Выполнено <b id="ccProgressText">68%</b></span><span>План: 100%</span></div>
         <div class="cc-milestones"><div class="cc-mile done"><span></span><b>Бриф</b><small>Готово</small></div><div class="cc-mile done"><span></span><b>Стратегия</b><small>Готово</small></div><div class="cc-mile current"><span></span><b>Концепция</b><small>Сейчас</small></div><div class="cc-mile"><span></span><b>Продакшн</b><small>Далее</small></div><div class="cc-mile"><span></span><b>Запуск</b><small>Впереди</small></div></div>
        </div>
@@ -241,9 +248,9 @@
       </div>
       <div>
        <div class="cc-card"><div class="cc-cardhead"><h4>Последние материалы</h4><button class="cc-link" data-cc-goto="materials">Все файлы</button></div>
-        <div class="cc-file"><span class="cc-filetype">PDF</span><div class="cc-filecopy"><b>Креативная концепция_v3.pdf</b><small>Обновлено сегодня · 8,4 МБ</small></div><button class="cc-download" data-cc-download="Креативная концепция_v3.pdf">↓</button></div>
-        <div class="cc-file"><span class="cc-filetype">XLS</span><div class="cc-filecopy"><b>Медиаплан_декабрь.xlsx</b><small>Обновлено вчера · 240 КБ</small></div><button class="cc-download" data-cc-download="Медиаплан_декабрь.xlsx">↓</button></div>
-        <div class="cc-file"><span class="cc-filetype">DOC</span><div class="cc-filecopy"><b>Бриф_кампания.docx</b><small>18 ноября · 1,2 МБ</small></div><button class="cc-download" data-cc-download="Бриф_кампания.docx">↓</button></div>
+        <div class="cc-file"><span class="cc-filetype">PDF</span><div class="cc-filecopy"><b>Креативная концепция_v3.pdf</b><small>Обновлено сегодня · 8,4 МБ</small></div><button class="cc-download" data-cc-download="Креативная концепция_v3.pdf" title="Скачать демонстрационный файл">↓</button></div>
+        <div class="cc-file"><span class="cc-filetype">XLS</span><div class="cc-filecopy"><b>Медиаплан_декабрь.xlsx</b><small>Обновлено вчера · 240 КБ</small></div><button class="cc-download" data-cc-download="Медиаплан_декабрь.xlsx" title="Скачать демонстрационный файл">↓</button></div>
+        <div class="cc-file"><span class="cc-filetype">DOC</span><div class="cc-filecopy"><b>Бриф_кампания.docx</b><small>18 ноября · 1,2 МБ</small></div><button class="cc-download" data-cc-download="Бриф_кампания.docx" title="Скачать демонстрационный файл">↓</button></div>
        </div>
        <div class="cc-card"><div class="cc-cardhead"><h4>Активность</h4><span class="cc-subtle">Последние события</span></div>
         <div class="cc-activity"><span class="cc-bullet"></span><div><p>Анна загрузила новую версию креативной концепции</p><small>Сегодня, 14:32</small></div></div>
@@ -264,13 +271,13 @@
      </div></div>
     </section>
     <section class="cc-page" data-cc-page="materials">
-     <div class="cc-pagehead"><div><div class="cc-eyebrow">Общий архив</div><h3>Материалы проекта</h3><p>Документы и рабочие файлы, доступные участникам проекта</p></div><button class="cc-btn primary" id="ccUpload">＋ Добавить материал</button></div>
+     <div class="cc-pagehead"><div><div class="cc-eyebrow">Общий архив</div><h3>Материалы проекта</h3><p>Документы и рабочие файлы, доступные участникам проекта</p></div><button class="cc-btn primary" id="ccUpload" title="Добавить демонстрационный материал в список файлов">＋ Добавить материал</button></div>
      <div class="cc-card"><div class="cc-cardhead"><h4>Все документы</h4><span class="cc-subtle">Обновление в реальном времени · демо</span></div>
       <div class="cc-tablewrap"><table class="cc-table"><thead><tr><th>Название</th><th>Раздел</th><th>Дата</th><th>Автор</th><th></th></tr></thead><tbody id="ccFileTable">
-       <tr><td><b>Креативная концепция_v3.pdf</b></td><td>Концепция</td><td>2 декабря</td><td>Анна Крылова</td><td><button class="cc-download" data-cc-download="Креативная концепция_v3.pdf">↓</button></td></tr>
-       <tr><td><b>Медиаплан_декабрь.xlsx</b></td><td>Планирование</td><td>1 декабря</td><td>Илья Соколов</td><td><button class="cc-download" data-cc-download="Медиаплан_декабрь.xlsx">↓</button></td></tr>
-       <tr><td><b>Бриф_кампания.docx</b></td><td>Бриф</td><td>18 ноября</td><td>Екатерина Морозова</td><td><button class="cc-download" data-cc-download="Бриф_кампания.docx">↓</button></td></tr>
-       <tr><td><b>Договор_24-06-26.pdf</b></td><td>Документы</td><td>12 ноября</td><td>Анна Крылова</td><td><button class="cc-download" data-cc-download="Договор_24-06-26.pdf">↓</button></td></tr>
+       <tr><td><b>Креативная концепция_v3.pdf</b></td><td>Концепция</td><td>2 декабря</td><td>Анна Крылова</td><td><button class="cc-download" data-cc-download="Креативная концепция_v3.pdf" title="Скачать демонстрационный файл">↓</button></td></tr>
+       <tr><td><b>Медиаплан_декабрь.xlsx</b></td><td>Планирование</td><td>1 декабря</td><td>Илья Соколов</td><td><button class="cc-download" data-cc-download="Медиаплан_декабрь.xlsx" title="Скачать демонстрационный файл">↓</button></td></tr>
+       <tr><td><b>Бриф_кампания.docx</b></td><td>Бриф</td><td>18 ноября</td><td>Екатерина Морозова</td><td><button class="cc-download" data-cc-download="Бриф_кампания.docx" title="Скачать демонстрационный файл">↓</button></td></tr>
+       <tr><td><b>Договор_24-06-26.pdf</b></td><td>Документы</td><td>12 ноября</td><td>Анна Крылова</td><td><button class="cc-download" data-cc-download="Договор_24-06-26.pdf" title="Скачать демонстрационный файл">↓</button></td></tr>
       </tbody></table></div>
      </div>
     </section>
@@ -278,7 +285,7 @@
      <div class="cc-pagehead"><div><div class="cc-eyebrow">Обратная связь</div><h3>Согласования</h3><p>Проверьте материалы и оставьте решение для команды</p></div></div>
      <div class="cc-card"><div class="cc-cardhead"><h4>Ожидают вашего решения</h4><span class="cc-status" id="ccApprovalStatus">2 материала</span></div><div id="ccApprovalList">
       <div class="cc-approval" data-cc-approval="concept"><div class="cc-preview">✳</div><div><span class="cc-subtle">КОНЦЕПЦИЯ · 2 ДЕКАБРЯ</span><h5>Креативная концепция кампании</h5><p>Основная визуальная идея, ключевой слоган и примеры адаптаций для рекламных форматов.</p><div class="cc-btnrow"><button class="cc-btn primary" data-cc-approve="concept">Утвердить</button><button class="cc-btn ghost" data-cc-revise="concept">Нужны правки</button><button class="cc-btn ghost" data-cc-comment="concept">Комментарий</button></div></div></div>
-      <div class="cc-approval" data-cc-approval="media"><div class="cc-preview" style="background:linear-gradient(145deg,#d9d4f0,#fafafa 50%,#b4c36e)">▥</div><div><span class="cc-subtle">МЕДИАПЛАН · 1 ДЕКАБРЯ</span><h5>Медиаплан размещений</h5><p>Распределение бюджета по каналам, прогноз охвата и календарь размещений.</p><div class="cc-btnrow"><button class="cc-btn primary" data-cc-approve="media">Утвердить</button><button class="cc-btn ghost" data-cc-revise="media">Нужны правки</button><button class="cc-btn ghost" data-cc-comment="media">Комментарий</button></div></div></div>
+      <div class="cc-approval" data-cc-approval="media"><div class="cc-preview" style="background:linear-gradient(145deg,#d9d4f0,#fafafa 50%,#b4c36e)">▥</div><div><span class="cc-subtle">МЕДИАПЛАН · 1 ДЕКАБРЯ</span><h5>Медиаплан размещений</h5><p>Распределение бюджета по каналам, прогноз охвата и календарь размещений.</p><div class="cc-btnrow"><button class="cc-btn primary" data-cc-approve="media" title="Утвердить выбранный материал">Утвердить</button><button class="cc-btn ghost" data-cc-revise="media" title="Отправить команде запрос на доработку">Нужны правки</button><button class="cc-btn ghost" data-cc-comment="media" title="Оставить комментарий к материалу">Комментарий</button></div></div></div>
      </div></div>
     </section>
     <section class="cc-page" data-cc-page="budget">
@@ -294,9 +301,9 @@
     <section class="cc-page" data-cc-page="team">
      <div class="cc-pagehead"><div><div class="cc-eyebrow">Участники</div><h3>Команда проекта</h3><p>Контакты специалистов, с которыми вы взаимодействуете</p></div></div>
      <div class="cc-teamgrid">
-      <div class="cc-person"><div class="cc-avatar">АК</div><b>Анна Крылова</b><small>Аккаунт-директор · Восход</small><a href="mailto:anna@voskhod.agency">anna@voskhod.agency</a></div>
-      <div class="cc-person"><div class="cc-avatar" style="background:#d7c6e7">ИС</div><b>Илья Соколов</b><small>Стратег · Восход</small><a href="mailto:ilya@voskhod.agency">ilya@voskhod.agency</a></div>
-      <div class="cc-person"><div class="cc-avatar" style="background:#c9d9c0">МВ</div><b>Мария Волкова</b><small>Креативный директор · Восход</small><a href="mailto:maria@voskhod.agency">maria@voskhod.agency</a></div>
+      <div class="cc-person"><div class="cc-avatar">АК</div><b>Анна Крылова</b><small>Аккаунт-директор</small><span class="cc-contact-note">Связь через личный кабинет</span></div>
+      <div class="cc-person"><div class="cc-avatar" style="background:#d7c6e7">ИС</div><b>Илья Соколов</b><small>Стратег</small><span class="cc-contact-note">Связь через личный кабинет</span></div>
+      <div class="cc-person"><div class="cc-avatar" style="background:#c9d9c0">МВ</div><b>Мария Волкова</b><small>Креативный директор</small><span class="cc-contact-note">Связь через личный кабинет</span></div>
      </div>
     </section>
     <section class="cc-page" data-cc-page="history">
@@ -315,7 +322,7 @@
       <button class="cc-swatch" style="background:#83d9c2" data-cc-color="#83d9c2" aria-label="Мятный"></button>
       <button class="cc-swatch" style="background:#ffb28a" data-cc-color="#ffb28a" aria-label="Персиковый"></button>
       <button class="cc-swatch" style="background:#8fc5f5" data-cc-color="#8fc5f5" aria-label="Голубой"></button>
-     </div></div><div class="cc-settingsrow"><div><b>Собственный цвет</b><p>Выберите оттенок по палитре или введите HEX-код через системный выбор цвета.</p></div><input class="cc-colorpicker" id="ccCustomColor" type="color" value="#d9ff3f" aria-label="Выбрать собственный цвет"></div><div class="cc-settingsrow"><div><b>Вернуть исходное оформление</b><p>Восстановить фирменный акцентный цвет кабинета.</p></div><button class="cc-btn" id="ccResetColor">Сбросить цвет</button></div></div>
+     </div></div><div class="cc-settingsrow"><div><b>Собственный цвет</b><p>Выберите оттенок по палитре или введите HEX-код через системный выбор цвета.</p></div><input class="cc-colorpicker" id="ccCustomColor" title="Выбрать собственный акцентный цвет" type="color" value="#d9ff3f" aria-label="Выбрать собственный цвет"></div><div class="cc-settingsrow"><div><b>Вернуть исходное оформление</b><p>Восстановить фирменный акцентный цвет кабинета.</p></div><button class="cc-btn" id="ccResetColor" title="Вернуть исходный акцентный цвет">Сбросить цвет</button></div></div>
     </section>
    </div>
   </div>
@@ -377,9 +384,9 @@
 (function(){
  const root=document.getElementById('ccApp');if(!root)return;
  const projects={
-  campaign:{name:'Рекламная кампания',subtitle:'Запуск сезонной кампании · Москва, 2026',progress:68,days:18,files:24,status:'В работе',meta:'NOVA × ВОСХОД · Договор № 24/06-26'},
-  brand:{name:'Сайт для бренда',subtitle:'Разработка корпоративного сайта · 2026',progress:42,days:34,files:16,status:'В разработке',meta:'NOVA × ВОСХОД · Договор № 18/09-26'},
-  rebrand:{name:'Ребрендинг',subtitle:'Обновление визуальной платформы · 2026',progress:85,days:7,files:31,status:'Финальный этап',meta:'NOVA × ВОСХОД · Договор № 11/10-26'}
+  campaign:{name:'Рекламная кампания',subtitle:'Запуск сезонной кампании · Москва, 2026',progress:68,days:18,files:24,status:'В работе',meta:'NOVA · Договор № 24/06-26'},
+  brand:{name:'Сайт для бренда',subtitle:'Разработка корпоративного сайта · 2026',progress:42,days:34,files:16,status:'В разработке',meta:'NOVA · Договор № 18/09-26'},
+  rebrand:{name:'Ребрендинг',subtitle:'Обновление визуальной платформы · 2026',progress:85,days:7,files:31,status:'Финальный этап',meta:'NOVA · Договор № 11/10-26'}
  };
  let current='campaign',approved=new Set(),pending=null,toastTimer;
  const $=id=>document.getElementById(id);
