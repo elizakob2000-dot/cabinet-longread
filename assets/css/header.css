@@ -20,6 +20,7 @@
 }
 
 .brand {
+  text-decoration: none;
   display: grid;
   place-items: center;
   width: 44px;
@@ -28,6 +29,7 @@
   margin-left: -10px;
 }
 .brand::before {
+  text-decoration: none;
   content: "ЛК";
   display: grid;
   place-items: center;
