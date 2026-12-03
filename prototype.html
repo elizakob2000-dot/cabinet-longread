@@ -153,6 +153,139 @@
 .cc-nav button,[data-cc-project],.cc-btn,.cc-iconbtn,.cc-swatch{cursor:pointer}
 .cc-nav button:focus-visible,[data-cc-project]:focus-visible,.cc-btn:focus-visible,.cc-iconbtn:focus-visible{outline:2px solid var(--cc-accent);outline-offset:3px}
 
+
+/* Readability refresh: clearer hierarchy, calmer spacing, same interactions */
+.cc-app{grid-template-columns:220px minmax(0,1fr);font-size:14px;line-height:1.45}
+.cc-side{padding:27px 17px 20px}
+.cc-brand{padding-bottom:29px}
+.cc-brandname{font-size:16px}
+.cc-client{padding:13px;margin-bottom:27px}
+.cc-client small{font-size:11px}
+.cc-client strong{font-size:12px}
+.cc-navlabel{font-size:10px;padding-bottom:10px}
+.cc-nav{gap:6px}
+.cc-nav button{font-size:12px;padding:12px 11px;gap:11px}
+.cc-nav .cc-ico{font-size:16px}
+.cc-manager{padding-top:20px}
+.cc-manager b{font-size:11px}.cc-manager small{font-size:10px}
+.cc-main{padding:30px 34px 38px}
+.cc-topbar{margin-bottom:30px}
+.cc-crumb,.cc-date{font-size:12px}
+.cc-search input{width:220px;padding:11px 14px 11px 36px;font-size:12px}
+.cc-iconbtn{width:39px;height:39px}
+.cc-profile b{font-size:12px}.cc-profile small{font-size:10px}
+.cc-pagehead{margin-bottom:25px;gap:22px}
+.cc-eyebrow{font-size:10px;margin-bottom:8px;letter-spacing:.13em}
+.cc-pagehead h3{font-size:clamp(28px,2.5vw,38px);line-height:1.12;letter-spacing:-.045em}
+.cc-pagehead p{font-size:12px;line-height:1.55;margin-top:9px}
+.cc-projects{gap:8px;margin-bottom:18px}
+.cc-projects button{font-size:11px;padding:10px 15px}
+.cc-metrics{gap:13px;margin-bottom:16px}
+.cc-metric{padding:17px 18px;min-height:112px;border-radius:18px}
+.cc-metrictop{font-size:11px}
+.cc-metricicon{width:29px;height:29px}
+.cc-metric strong{font-size:29px;margin-top:9px}
+.cc-metric em{font-size:10px}
+.cc-trend{font-size:9px;padding:5px 8px}
+.cc-grid{gap:16px}
+.cc-card{padding:21px;margin-bottom:16px;border-radius:19px}
+.cc-cardhead{margin-bottom:17px}
+.cc-cardhead h4{font-size:14px;letter-spacing:-.02em}
+.cc-subtle,.cc-link{font-size:11px}
+.cc-overview{gap:16px;margin-bottom:17px}
+.cc-thumb{width:78px;height:68px}
+.cc-info h5{font-size:13px;margin-bottom:6px}
+.cc-info p{font-size:11px;line-height:1.5}
+.cc-status{font-size:10px;padding:6px 10px}
+.cc-progress{height:7px;margin:13px 0 8px}
+.cc-progressmeta{font-size:10px}
+.cc-milestones{margin-top:22px;gap:8px}
+.cc-mile span{width:17px;height:17px;margin-bottom:9px}
+.cc-mile b{font-size:10px}.cc-mile small{font-size:9px}
+.cc-task{gap:12px;padding:13px 0}
+.cc-taskico{width:36px;height:36px;font-size:15px}
+.cc-task b{font-size:11px}.cc-task small{font-size:10px;line-height:1.45}
+.cc-task button,.cc-btn{font-size:10px;padding:9px 13px}
+.cc-file{gap:12px;padding:11px 0}
+.cc-filetype{width:34px;height:36px;font-size:9px}
+.cc-filecopy b{font-size:11px}.cc-filecopy small{font-size:10px}
+.cc-download{font-size:17px;padding:6px}
+.cc-activity{gap:11px;padding:12px 0}
+.cc-activity p{font-size:11px;line-height:1.55}.cc-activity small{font-size:10px}
+.cc-chart{height:125px;gap:13px}
+.cc-barcol{gap:8px}.cc-barcol small{font-size:9px}
+.cc-table{font-size:11px;min-width:560px}
+.cc-table th{padding:12px 9px;font-size:10px}
+.cc-table td{padding:14px 9px}
+.cc-timelineitem{grid-template-columns:100px 14px 1fr;gap:13px;padding:14px 0}
+.cc-tldate{font-size:10px}
+.cc-tlcopy b{font-size:12px}.cc-tlcopy p{font-size:11px;line-height:1.55}
+.cc-approval{grid-template-columns:145px 1fr;gap:18px;padding:18px 0}
+.cc-preview{min-height:116px;border-radius:14px}
+.cc-approval h5{font-size:13px;margin:7px 0}
+.cc-approval p{font-size:11px;line-height:1.55;margin-bottom:12px}
+.cc-btnrow{gap:8px}
+.cc-budgettotal{font-size:34px}
+.cc-budgettotal small{font-size:11px;margin-top:4px}
+.cc-budgetrow{grid-template-columns:1fr 100px 55px;gap:12px;padding:13px 0;font-size:11px}
+.cc-teamgrid{gap:13px}
+.cc-person{padding:16px;border-radius:15px}
+.cc-person .cc-avatar{margin-bottom:12px}
+.cc-person b{font-size:12px}.cc-person small,.cc-person a{font-size:10px}
+.cc-contact-note{font-size:10px}
+.cc-settingsrow{padding:18px 0;gap:20px}
+.cc-settingsrow b{font-size:12px}.cc-settingsrow p{font-size:10px;line-height:1.5}
+.cc-swatch{width:32px;height:32px}.cc-colorpicker{width:38px;height:38px}
+.cc-modal{padding:26px;border-radius:20px}
+.cc-modal h4{font-size:19px}.cc-modal p{font-size:12px;line-height:1.6}
+.cc-modal textarea{font:13px/1.5 Manrope,Arial,sans-serif}
+.cc-toast{font-size:12px;padding:13px 16px}
+.cc-empty{font-size:12px}
+@media(max-width:1050px){
+ .cc-main{padding:24px}
+ .cc-grid{grid-template-columns:1fr}
+ .cc-card{padding:19px}
+}
+@media(max-width:700px){
+ .cc-side{padding:14px 12px 12px}
+ .cc-brand{padding:0 3px 12px}
+ .cc-nav{gap:5px}
+ .cc-nav button{padding:9px 11px;font-size:10px}
+ .cc-main{padding:18px 13px 25px}
+ .cc-topbar{margin-bottom:21px}
+ .cc-search input{width:140px;font-size:11px}
+ .cc-pagehead{margin-bottom:19px}
+ .cc-pagehead h3{font-size:28px}
+ .cc-pagehead p{font-size:11px}
+ .cc-projects{gap:6px;margin-bottom:14px}
+ .cc-projects button{font-size:10px;padding:8px 11px}
+ .cc-metrics{gap:8px}
+ .cc-metric{padding:13px;min-height:98px}
+ .cc-metrictop{font-size:9px}
+ .cc-metric strong{font-size:24px}
+ .cc-card{padding:15px;margin-bottom:12px}
+ .cc-cardhead h4{font-size:13px}
+ .cc-info h5{font-size:12px}
+ .cc-info p{font-size:10px}
+ .cc-mile b{font-size:8px}.cc-mile small{font-size:8px}
+ .cc-task b,.cc-filecopy b{font-size:10px}
+ .cc-task small,.cc-filecopy small{font-size:9px}
+ .cc-approval{grid-template-columns:78px minmax(0,1fr);gap:11px;padding:14px 0}
+ .cc-preview{min-height:82px}
+ .cc-approval h5{font-size:12px}
+ .cc-approval p{font-size:10px}
+ .cc-btnrow{gap:6px}
+ .cc-btn{font-size:9px;padding:8px 10px}
+ .cc-timelineitem{grid-template-columns:76px 12px 1fr;gap:8px}
+ .cc-tldate{font-size:9px}
+ .cc-tlcopy b{font-size:11px}.cc-tlcopy p{font-size:10px}
+ .cc-budgettotal{font-size:29px}
+ .cc-budgetrow{grid-template-columns:1fr 82px 40px;font-size:10px;gap:7px}
+ .cc-person{padding:12px}
+ .cc-person b{font-size:11px}
+ .cc-settingsrow{padding:14px 0}
+}
+
 </style>
 </head>
 <body data-page="prototype">
