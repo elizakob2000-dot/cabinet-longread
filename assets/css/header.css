@@ -28,12 +28,20 @@
   margin-left: -10px;
 }
 .brand::before {
-  content: "";
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
+  content: "ЛК";
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
   background: var(--lime);
+  color: var(--on-lime);
   border: 1px solid var(--on-lime);
+  font-family: Manrope, Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -1.1px;
   transition: transform var(--dur-short) var(--ease);
 }
 .brand:hover::before { transform: scale(1.25); }
