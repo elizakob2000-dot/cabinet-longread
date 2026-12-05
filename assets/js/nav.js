@@ -14,3 +14,37 @@
     if (a) root.classList.remove('from-home');
   });
 })();
+
+/* Управление раскрывающимся мобильным меню. */
+(function () {
+  var header = document.querySelector('.site-header');
+  var button = header && header.querySelector('.menu-toggle');
+  var nav = header && header.querySelector('.nav');
+  if (!header || !button || !nav) return;
+
+  function closeMenu() {
+    header.classList.remove('menu-open');
+    button.setAttribute('aria-expanded', 'false');
+    button.setAttribute('aria-label', 'Открыть меню');
+  }
+  button.addEventListener('click', function () {
+    var isOpen = header.classList.toggle('menu-open');
+    button.setAttribute('aria-expanded', String(isOpen));
+    button.setAttribute('aria-label', isOpen ? 'Закрыть меню' : 'Открыть меню');
+  });
+  nav.addEventListener('click', function (event) {
+    if (event.target.closest('a')) closeMenu();
+  });
+  document.addEventListener('click', function (event) {
+    if (!header.contains(event.target)) closeMenu();
+  });
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') {
+      closeMenu();
+      button.focus();
+    }
+  });
+  window.addEventListener('resize', function () {
+    if (window.innerWidth > 700) closeMenu();
+  });
+})();
