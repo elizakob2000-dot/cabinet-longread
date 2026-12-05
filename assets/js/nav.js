@@ -48,35 +48,3 @@
     if (window.innerWidth > 700) closeMenu();
   });
 })();
-
-
-/* Раскрытие вложенных пунктов меню касанием на мобильных устройствах. */
-(function () {
-  var header = document.querySelector('.site-header');
-  var nav = header && header.querySelector('.nav');
-  if (!header || !nav) return;
-
-  nav.addEventListener('click', function (event) {
-    var parentLink = event.target.closest('.has-sub > a');
-    if (!parentLink || window.innerWidth > 700) return;
-    var item = parentLink.parentElement;
-    if (!item.classList.contains('submenu-open')) {
-      event.preventDefault();
-      nav.querySelectorAll('.has-sub.submenu-open').forEach(function (openItem) {
-        openItem.classList.remove('submenu-open');
-      });
-      item.classList.add('submenu-open');
-    }
-  });
-  nav.querySelectorAll('.has-sub > a').forEach(function (link) {
-    link.addEventListener('keydown', function (event) {
-      if ((event.key === 'Enter' || event.key === ' ') && window.innerWidth <= 700) {
-        var item = link.parentElement;
-        if (!item.classList.contains('submenu-open')) {
-          event.preventDefault();
-          item.classList.add('submenu-open');
-        }
-      }
-    });
-  });
-})();
