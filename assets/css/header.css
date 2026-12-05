@@ -259,26 +259,3 @@
     min-height: 46px;
   }
 }
-
-
-/* На телефоне вложенные пункты открываются касанием родительской вкладки. */
-@media (max-width: 700px) {
-  .site-header .nav .has-sub > a { position: relative; padding-right: 42px; }
-  .site-header .nav .has-sub > a::after {
-    content: "";
-    position: absolute;
-    right: 15px;
-    top: 50%;
-    width: 8px;
-    height: 8px;
-    border-right: 1.7px solid currentColor;
-    border-bottom: 1.7px solid currentColor;
-    transform: translateY(-70%) rotate(45deg);
-    transition: transform var(--dur-short) var(--ease);
-  }
-  .site-header .nav .has-sub.submenu-open > a::after {
-    transform: translateY(-25%) rotate(225deg);
-  }
-  .site-header .nav .has-sub .subnav { display: none; }
-  .site-header .nav .has-sub.submenu-open .subnav { display: block; }
-}
