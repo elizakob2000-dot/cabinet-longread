@@ -470,11 +470,11 @@
 
 <section class="band tone-stone" id="advantages">
   <div class="container">
-    <h2 class="sec-title"><span class="mark">3 плюса</span> личного кабинета для клиента</h2>
+    <h2 class="sec-title rv"><span class="mark">3 плюса</span> личного кабинета для клиента</h2>
     <ol class="plus">
-      <li><span class="plus__n" aria-hidden="true">1</span><h3>Отслеживание сроков</h3><p>Клиент всегда может посмотреть, на каком этапе находится проект.</p></li>
-      <li><span class="plus__n" aria-hidden="true">2</span><h3>Хранение материалов проекта</h3><p>Все материалы по проектам находятся в одном месте, и нужный файл легко найти.</p></li>
-      <li><span class="plus__n" aria-hidden="true">3</span><h3>Утверждение</h3><p>Материалы проекта можно утверждать поэтапно, не выходя из одного пространства.</p></li>
+      <li class="rv" style="--d:.1s"><span class="plus__n" aria-hidden="true">1</span><h3>Отслеживание сроков</h3><p>Клиент видит, на каком этапе проект.</p></li>
+      <li class="rv" style="--d:.22s"><span class="plus__n" aria-hidden="true">2</span><h3>Хранение материалов проекта</h3><p>Все материалы в одном месте — нужный файл легко найти.</p></li>
+      <li class="rv" style="--d:.34s"><span class="plus__n" aria-hidden="true">3</span><h3>Утверждение</h3><p>Материалы утверждаются поэтапно, прямо в кабинете.</p></li>
     </ol>
   </div>
 </section><nav class="next" aria-label="Следующий шаг">
@@ -554,6 +554,23 @@
  $('ccResetColor').onclick=()=>{setColor('#d9ff3f');toast('Исходный акцентный цвет восстановлен.')};
  try{const saved=localStorage.getItem('ccAccent');if(saved)setColor(saved)}catch(e){}
  refreshApprovals();go('overview');
+})();
+</script>
+<script>
+/* «3 плюса»: строки поднимаются по очереди, когда блок виден на экране. Без JS всё уже видно. */
+(function(){
+  var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var rvs = [].slice.call(document.querySelectorAll('#advantages .rv'));
+  if (!rvs.length) return;
+  if (reduced || !('IntersectionObserver' in window)) { rvs.forEach(function (el) { el.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      en.target.classList.add('in');
+      io.unobserve(en.target);
+    });
+  }, { threshold: 0.25 });
+  rvs.forEach(function (el) { io.observe(el); });
 })();
 </script>
 <script src="assets/js/nav.js" defer></script>

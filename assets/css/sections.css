@@ -192,7 +192,7 @@
 }
 .js .rv.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
-  .js .rv, .js .split .w { opacity: 1 !important; transform: none !important; }
+  .js .rv, .js .split .w, .js .plus .plus__n, .plus h3 { opacity: 1 !important; transform: none !important; }
 }
 
 @media (min-width: 960px) {
