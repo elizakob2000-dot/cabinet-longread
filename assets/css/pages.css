@@ -52,10 +52,10 @@
 .demo__app { display: grid; grid-template-columns: minmax(170px, 24%) 1fr; }
 .demo__side { display: grid; gap: 4px; align-content: start; padding: 14px; background: var(--paper-2); border-right: 1px solid var(--rule); }
 .demo__side p { margin-bottom: 4px; font-weight: 600; font-size: 14px; }
-.demo__side button { min-height: 44px; padding: 8px 10px; background: none; border: 0; border-radius: 4px; color: var(--muted); font: inherit; font-size: 14px; text-align: left; cursor: pointer; }
+.demo__side button { min-height: 44px; padding: 8px 10px; background: none; border: 0; border-radius: var(--radius); color: var(--muted); font: inherit; font-size: 14px; text-align: left; cursor: pointer; }
 .demo__side button[aria-current="true"] { background: var(--card); color: var(--ink); font-weight: 600; }
 .demo__main { display: grid; gap: 12px; align-content: start; min-height: 380px; padding: 16px; background: var(--paper-2); }
-.zone { padding: 14px; background: var(--card); border: 1px solid var(--rule); border-radius: 4px; }
+.zone { padding: 14px; background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius); }
 .zone > b { display: block; margin-bottom: 10px; font-size: 14px; }
 .stages { display: flex; }
 .stages li { flex: 1; text-align: center; font-size: 13px; color: var(--muted); }
@@ -63,7 +63,7 @@
 .stages .done { color: var(--ink); font-weight: 600; }
 .stages .done::before { background: var(--ink); }
 .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-.tiles i { height: 40px; border-radius: 2px; background: var(--rule); }
+.tiles i { height: 40px; border-radius: var(--radius); background: var(--rule); }
 .tiles i:nth-child(2) { background: var(--muted); }
 .docs { display: grid; gap: 6px; font-size: 14px; }
 .docs li { display: flex; align-items: center; gap: 10px; }
@@ -158,7 +158,7 @@
 }
 .subnav::before { content: ""; position: absolute; left: 0; right: 0; top: -10px; height: 10px; }
 .has-sub:hover .subnav, .has-sub:focus-within .subnav { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
-.nav .subnav a { display: flex; min-height: 44px; padding: 0 var(--space-sm); border-radius: 4px; font-weight: 500; }
+.nav .subnav a { display: flex; min-height: 44px; padding: 0 var(--space-sm); border-radius: var(--radius); font-weight: 500; }
 .nav .subnav a:hover { background: var(--lime); color: var(--on-lime); text-decoration: none; }
 @media (min-width: 701px) { .nav { overflow: visible; font-size: 16px; } }
 

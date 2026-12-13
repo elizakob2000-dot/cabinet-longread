@@ -137,7 +137,7 @@
 .hero__plate a:hover { background: var(--on-lime); color: var(--lime); }
 .hero__plate .doc {
   width: 1.5em; height: 1.5em; padding: 0.3em; box-sizing: border-box; flex: none;
-  background: var(--paper); color: var(--ink); border: 1px solid var(--on-lime); border-radius: 6px;
+  background: var(--paper); color: var(--ink); border: 1px solid var(--on-lime); border-radius: var(--radius);
   fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round;
 }
 .hero__plate .icon { width: 0.7em; height: 0.7em; flex: none; }
@@ -160,7 +160,7 @@
   background: var(--lime);
   color: var(--on-lime);
   border: 1px solid var(--on-lime);
-  border-radius: 999px;
+  border-radius: var(--radius);
   font: 600 16px / 1.2 var(--font);
   white-space: nowrap;
   pointer-events: none;

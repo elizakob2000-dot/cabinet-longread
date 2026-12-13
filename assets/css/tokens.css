@@ -81,7 +81,7 @@
   --header-total: calc(var(--header-h) + env(safe-area-inset-top, 0px));
 
   /* форма */
-  --radius: 6px;
+  --radius: 4px;
 
   /* движение */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
