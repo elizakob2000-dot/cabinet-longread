@@ -49,16 +49,41 @@
 .brand:hover::before { transform: scale(1.25); }
 .brand:active::before { transform: scale(1.05); }
 
-/* левая группа шапки: логотип */
+/* левая группа шапки: логотип и кнопка возврата на главную */
 .header-left {
   display: flex;
   align-items: center;
   gap: var(--space-xs);
 }
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 var(--space-sm);
+  border: 1px solid color-mix(in srgb, var(--ink) 24%, transparent);
+  border-radius: var(--radius);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background var(--dur-short) var(--ease), border-color var(--dur-short) var(--ease), color var(--dur-short) var(--ease), transform var(--dur-micro) var(--ease);
+}
+.back-link svg { flex: none; transition: transform var(--dur-short) var(--ease); }
+.back-link:hover,
+.back-link:focus-visible {
+  background: var(--lime);
+  border-color: var(--on-lime);
+  color: var(--on-lime);
+}
+.back-link:hover svg { transform: translateX(-3px); }
+.back-link:active { transform: translateY(1px); }
 
-/* на телефоне левая часть шапки компактнее */
+/* на телефоне кнопка возврата компактнее, но остаётся видимой рядом с меню */
 @media (max-width: 700px) {
   .header-left { gap: var(--space-2xs); }
+  .back-link { min-height: 40px; padding: 0 10px; font-size: 13px; }
 }
 
 .nav {

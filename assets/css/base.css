@@ -115,7 +115,7 @@ svg { flex: none; }
 .btn--line:hover { background: var(--lime); border-color: var(--on-lime); color: var(--on-lime); }
 
 /* единое нажатие: все кнопки сайта, включая демо-контролы макетов */
-.btn:active, .more:active, .nav .nav__cta:active, .next__link:active,
+.btn:active, .more:active, .back-link:active, .nav .nav__cta:active, .next__link:active,
 .link-btn:active, .menu-toggle:active, .hero__pause:active, .k-item:active,
 .demo__side button:active, .cc-nav button:active, .cc-btn:active, .cc-iconbtn:active,
 .cc-projects button:active, [data-cc-project]:active, .cc-swatch:active, .cc-task button:active {
