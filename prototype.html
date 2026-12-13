@@ -37,7 +37,6 @@
 .cc-client{margin:0 0 23px;padding:11px;border:1px solid #444640;border-radius:var(--radius);background:#2c2e2a}
 .cc-client small{display:block;color:#aeb0a8;font-size:10px;margin-bottom:6px}
 .cc-client strong{font-size:11px}
-.cc-navlabel{color:#777a72;font-size:9px;letter-spacing:.13em;text-transform:uppercase;padding:0 10px 8px}
 .cc-nav{display:grid;gap:4px}
 .cc-nav button{display:flex;align-items:center;gap:10px;padding:11px 10px;border:0;border-radius:var(--radius);background:transparent;color:#c9cbc4;text-align:left;font-size:11px;transition:background-color var(--dur-short) var(--ease),color var(--dur-short) var(--ease),transform var(--dur-micro) var(--ease)}
 .cc-nav button:hover{background:#30322e;color:white}
@@ -59,10 +58,7 @@
 .cc-profile{display:flex;align-items:center;gap:8px;padding-left:5px}.cc-profile .cc-avatar{width:32px;height:32px;background:#d7c6e7}
 .cc-profile b{font-size:10px;display:block}.cc-profile small{font-size:9px;color:var(--cc-muted)}
 .cc-pagehead{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:20px}
-.cc-eyebrow{font-size:9px;color:var(--cc-muted);letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
 .cc-pagehead h3{font-size:clamp(25px,2.7vw,36px);line-height:1.08;letter-spacing:-.055em;font-weight:600;margin:0}
-.cc-pagehead p{margin:7px 0 0;color:var(--cc-muted);font-size:10px}
-.cc-date{font-size:10px;color:var(--cc-muted);white-space:nowrap}.cc-date b{color:var(--cc-ink)}
 .cc-projects{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
 .cc-projects button{border:1px solid var(--cc-line);background:#fff;border-radius:var(--radius);padding:8px 12px;font-size:10px;color:#55584f}
 .cc-projects button.active{background:var(--cc-ink);border-color:var(--cc-ink);color:#fff}
@@ -79,13 +75,7 @@
 .cc-card{padding:17px;margin-bottom:12px;min-width:0}
 .cc-cardhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}
 .cc-cardhead h4{font-size:12px;letter-spacing:-.03em;margin:0;font-weight:700}
-.cc-subtle{font-size:9px;color:var(--cc-muted)}
 .cc-link{border:0;background:transparent;color:#555a4c;font-size:9px;text-decoration:underline;text-underline-offset:3px}
-.cc-overview{display:flex;gap:13px;align-items:center;margin-bottom:14px}
-.cc-thumb{width:68px;height:60px;border-radius:var(--radius);background:linear-gradient(140deg,var(--cc-accent),#c2d48a 55%,#34392c);position:relative;overflow:hidden;flex:none}
-.cc-thumb:before,.cc-thumb:after{content:'';position:absolute;border:1px solid rgba(255,255,255,.7);border-radius:50%;width:90px;height:90px;left:10px;top:8px}
-.cc-thumb:after{width:48px;height:48px;left:25px;top:21px}
-.cc-info{flex:1;min-width:0}.cc-info h5{margin:0 0 4px;font-size:11px}.cc-info p{margin:0;color:var(--cc-muted);font-size:9px}
 .cc-status{border-radius:var(--radius);padding:5px 8px;background:#eff6d9;color:#60751b;font-size:8px;white-space:nowrap}
 .cc-progress{height:6px;border-radius:var(--radius);background:#eff0ec;overflow:hidden;margin:10px 0 6px}.cc-progress span{height:100%;display:block;background:var(--cc-accent);border-radius:var(--radius)}
 .cc-progressmeta{display:flex;justify-content:space-between;font-size:8px;color:var(--cc-muted)}
@@ -121,7 +111,7 @@
 .cc-preview{min-height:100px;border-radius:var(--radius);background:linear-gradient(145deg,#d9ff3f,#c7c9bd 52%,#282a25);display:grid;place-items:center;color:#222;font-size:22px}
 .cc-approval h5{font-size:11px;margin:5px 0}.cc-approval p{font-size:9px;color:var(--cc-muted);margin:0 0 9px;line-height:1.5}
 .cc-btnrow{display:flex;gap:6px;flex-wrap:wrap}.cc-btn.primary{background:var(--cc-accent);color:#171815;font-weight:800}.cc-btn.ghost{background:#f0f1ec;color:#3d4039}
-.cc-budgettotal{font-size:30px;letter-spacing:-.06em;font-weight:600}.cc-budgettotal small{display:block;color:var(--cc-muted);font-size:9px;letter-spacing:0}
+.cc-budgettotal{font-size:30px;letter-spacing:-.06em;font-weight:600}
 .cc-budgetrow{display:grid;grid-template-columns:1fr 85px 65px;gap:9px;align-items:center;padding:10px 0;border-bottom:1px solid #eff0ec;font-size:9px}
 .cc-budgetrow:last-child{border:0}.cc-budgetrow span:last-child{text-align:right;font-weight:700}
 .cc-budgetmini{height:5px;background:#eff0ec;border-radius:var(--radius);overflow:hidden;margin-top:5px}.cc-budgetmini i{height:100%;display:block;background:var(--cc-accent)}
@@ -140,7 +130,7 @@
 .cc-toast{position:fixed;bottom:22px;right:22px;background:#20211f;color:white;border-radius:var(--radius);padding:11px 14px;font-size:10px;box-shadow:0 10px 30px #0002;opacity:0;transform:translateY(8px);transition:.25s;pointer-events:none;z-index:1000}
 .cc-toast.show{opacity:1;transform:translateY(0)}.cc-empty{padding:20px;text-align:center;color:var(--cc-muted);font-size:10px}
 @media(max-width:1050px){.cc-app{grid-template-columns:205px minmax(0,1fr)}.cc-main{padding:20px}.cc-metrics{grid-template-columns:repeat(2,1fr)}.cc-grid{grid-template-columns:1fr}.cc-side{padding:19px 12px}.cc-teamgrid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:700px){.cc-section{padding:24px 0}.cc-intro{display:block}.cc-app{width:100%;display:block;min-height:0;border-radius:var(--radius)}.cc-side{padding:12px 12px 10px;position:relative}.cc-brand{padding:0 3px 10px}.cc-client,.cc-navlabel,.cc-sidebottom{display:none}.cc-nav{display:flex;overflow:auto;gap:4px}.cc-nav button{white-space:nowrap;padding:8px 9px;font-size:9px}.cc-nav .cc-ico{font-size:12px}.cc-main{padding:15px 11px 22px}.cc-topbar{margin-bottom:18px}.cc-search input{width:125px}.cc-profile b,.cc-profile small{display:none}.cc-pagehead{align-items:flex-start;flex-direction:column}.cc-date{display:none}.cc-metrics{gap:7px}.cc-metric{padding:11px;min-height:90px}.cc-metric strong{font-size:22px}.cc-card{padding:13px;border-radius:var(--radius)}.cc-overview{align-items:flex-start}.cc-milestones{gap:2px}.cc-mile b{font-size:7px}.cc-approval{grid-template-columns:85px 1fr;gap:10px}.cc-preview{min-height:85px}.cc-teamgrid{grid-template-columns:1fr 1fr}.cc-settingsrow{align-items:flex-start;flex-direction:column}.cc-swatches{flex-wrap:wrap}}
+@media(max-width:700px){.cc-section{padding:24px 0}.cc-intro{display:block}.cc-app{width:100%;display:block;min-height:0;border-radius:var(--radius)}.cc-side{padding:12px 12px 10px;position:relative}.cc-brand{padding:0 3px 10px}.cc-client,.cc-sidebottom{display:none}.cc-nav{display:flex;overflow:auto;gap:4px}.cc-nav button{white-space:nowrap;padding:8px 9px;font-size:9px}.cc-nav .cc-ico{font-size:12px}.cc-main{padding:15px 11px 22px}.cc-topbar{margin-bottom:18px}.cc-search input{width:125px}.cc-profile b,.cc-profile small{display:none}.cc-pagehead{align-items:flex-start;flex-direction:column}.cc-metrics{gap:7px}.cc-metric{padding:11px;min-height:90px}.cc-metric strong{font-size:22px}.cc-card{padding:13px;border-radius:var(--radius)}.cc-milestones{gap:2px}.cc-mile b{font-size:7px}.cc-approval{grid-template-columns:85px 1fr;gap:10px}.cc-preview{min-height:85px}.cc-teamgrid{grid-template-columns:1fr 1fr}.cc-settingsrow{align-items:flex-start;flex-direction:column}.cc-swatches{flex-wrap:wrap}}
 @media(max-width:390px){.cc-topbar{align-items:flex-start}.cc-search input{width:105px}.cc-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.cc-projects button{font-size:9px;padding:7px 9px}}
 
 .cc-agency-field{min-width:0;flex:1}
@@ -162,7 +152,6 @@
 .cc-client{padding:13px;margin-bottom:27px}
 .cc-client small{font-size:11px}
 .cc-client strong{font-size:12px}
-.cc-navlabel{font-size:10px;padding-bottom:10px}
 .cc-nav{gap:6px}
 .cc-nav button{font-size:12px;padding:12px 11px;gap:11px}
 .cc-nav .cc-ico{font-size:16px}
@@ -170,14 +159,11 @@
 .cc-manager b{font-size:11px}.cc-manager small{font-size:10px}
 .cc-main{padding:30px 34px 38px}
 .cc-topbar{margin-bottom:30px}
-.cc-date{font-size:12px}
 .cc-search input{width:220px;padding:11px 14px 11px 36px;font-size:12px}
 .cc-iconbtn{width:39px;height:39px}
 .cc-profile b{font-size:12px}.cc-profile small{font-size:10px}
 .cc-pagehead{margin-bottom:25px;gap:22px}
-.cc-eyebrow{font-size:10px;margin-bottom:8px;letter-spacing:.13em}
 .cc-pagehead h3{font-size:clamp(28px,2.5vw,38px);line-height:1.12;letter-spacing:-.045em}
-.cc-pagehead p{font-size:12px;line-height:1.55;margin-top:9px}
 .cc-projects{gap:8px;margin-bottom:18px}
 .cc-projects button{font-size:11px;padding:10px 15px}
 .cc-metrics{gap:13px;margin-bottom:16px}
@@ -191,11 +177,7 @@
 .cc-card{padding:21px;margin-bottom:16px;border-radius:var(--radius)}
 .cc-cardhead{margin-bottom:17px}
 .cc-cardhead h4{font-size:14px;letter-spacing:-.02em}
-.cc-subtle,.cc-link{font-size:11px}
-.cc-overview{gap:16px;margin-bottom:17px}
-.cc-thumb{width:78px;height:68px}
-.cc-info h5{font-size:13px;margin-bottom:6px}
-.cc-info p{font-size:11px;line-height:1.5}
+.cc-link{font-size:11px}
 .cc-status{font-size:10px;padding:6px 10px}
 .cc-progress{height:7px;margin:13px 0 8px}
 .cc-progressmeta{font-size:10px}
@@ -256,7 +238,6 @@
  .cc-search input{width:140px;font-size:11px}
  .cc-pagehead{margin-bottom:19px}
  .cc-pagehead h3{font-size:28px}
- .cc-pagehead p{font-size:11px}
  .cc-projects{gap:6px;margin-bottom:14px}
  .cc-projects button{font-size:10px;padding:8px 11px}
  .cc-metrics{gap:8px}
@@ -265,8 +246,6 @@
  .cc-metric strong{font-size:24px}
  .cc-card{padding:15px;margin-bottom:12px}
  .cc-cardhead h4{font-size:13px}
- .cc-info h5{font-size:12px}
- .cc-info p{font-size:10px}
  .cc-mile b{font-size:8px}.cc-mile small{font-size:8px}
  .cc-task b,.cc-filecopy b{font-size:10px}
  .cc-task small,.cc-filecopy small{font-size:9px}
@@ -338,7 +317,6 @@
    <aside class="cc-side">
     <div class="cc-brand"><span class="cc-mark">↗</span><span class="cc-brandname">NOVA</span></div>
     <div class="cc-client"><small>КЛИЕНТСКИЙ АККАУНТ</small><strong>ООО «Север Медиа»</strong></div>
-    <div class="cc-navlabel">Рабочее пространство</div>
     <nav class="cc-nav" aria-label="Разделы личного кабинета">
      <button class="active" data-cc-nav="overview" title="Открывает сводку: готовность, сроки, бюджет и последние обновления"><span class="cc-ico">▦</span>Обзор</button>
      <button data-cc-nav="timeline" title="Показывает этапы проекта, сроки и текущий прогресс"><span class="cc-ico">◷</span>Этапы проекта</button>
@@ -363,7 +341,7 @@
      <button data-cc-project="rebrand" title="Переключиться на демонстрационный проект «Ребрендинг»"><i></i>Ребрендинг</button>
     </div>
     <section class="cc-page active" data-cc-page="overview">
-     <div class="cc-pagehead"><div><div class="cc-eyebrow">Рабочее пространство</div><h3 id="ccTitle">Рекламная кампания</h3><p id="ccSubtitle">Запуск сезонной кампании · Москва, 2026</p></div><div class="cc-date">Обновлено: <b>сегодня, 14:32</b></div></div>
+     <div class="cc-pagehead"><h3 id="ccTitle">Рекламная кампания</h3></div>
      <div class="cc-metrics">
       <div class="cc-metric"><div class="cc-metrictop">Готовность проекта <span class="cc-trend">+12%</span></div><strong id="ccProgress">68<em>%</em></strong></div>
       <div class="cc-metric"><div class="cc-metrictop">До запуска <span>◷</span></div><strong id="ccDays">18<em>дней</em></strong></div>
@@ -373,7 +351,6 @@
      <div class="cc-grid">
       <div>
        <div class="cc-card"><div class="cc-cardhead"><h4>Статус проекта</h4><span class="cc-status" id="ccStatus">В работе</span></div>
-        <div class="cc-overview"><div class="cc-thumb"></div><div class="cc-info"><h5 id="ccProjectCard">Рекламная кампания</h5><p id="ccProjectMeta">NOVA · Договор № 24/06-26</p></div></div>
         <div class="cc-progress"><span id="ccProgressBar" style="width:68%"></span></div><div class="cc-progressmeta"><span>Выполнено <b id="ccProgressText">68%</b></span><span>План: 100%</span></div>
         <div class="cc-milestones"><div class="cc-mile done"><span></span><b>Бриф</b><small>Готово</small></div><div class="cc-mile done"><span></span><b>Стратегия</b><small>Готово</small></div><div class="cc-mile current"><span></span><b>Концепция</b><small>Сейчас</small></div><div class="cc-mile"><span></span><b>Продакшн</b><small>Далее</small></div><div class="cc-mile"><span></span><b>Запуск</b><small>Впереди</small></div></div>
        </div>
@@ -388,7 +365,7 @@
         <div class="cc-file"><span class="cc-filetype">XLS</span><div class="cc-filecopy"><b>Медиаплан_декабрь.xlsx</b><small>Обновлено вчера · 240 КБ</small></div><button class="cc-download" data-cc-download="Медиаплан_декабрь.xlsx" title="Скачать демонстрационный файл">↓</button></div>
         <div class="cc-file"><span class="cc-filetype">DOC</span><div class="cc-filecopy"><b>Бриф_кампания.docx</b><small>18 ноября · 1,2 МБ</small></div><button class="cc-download" data-cc-download="Бриф_кампания.docx" title="Скачать демонстрационный файл">↓</button></div>
        </div>
-       <div class="cc-card"><div class="cc-cardhead"><h4>Активность</h4><span class="cc-subtle">Последние события</span></div>
+       <div class="cc-card"><div class="cc-cardhead"><h4>Активность</h4></div>
         <div class="cc-activity"><span class="cc-bullet"></span><div><p>Анна загрузила новую версию креативной концепции</p><small>Сегодня, 14:32</small></div></div>
         <div class="cc-activity"><span class="cc-bullet"></span><div><p>Вы оставили комментарий к медиаплану</p><small>Вчера, 17:10</small></div></div>
         <div class="cc-activity"><span class="cc-bullet"></span><div><p>Этап «Стратегия» отмечен как завершённый</p><small>26 ноября, 12:45</small></div></div>
@@ -397,7 +374,7 @@
      </div>
     </section>
     <section class="cc-page" data-cc-page="timeline">
-     <div class="cc-pagehead"><div><div class="cc-eyebrow">План работ</div><h3>Этапы проекта</h3><p>Сроки, статусы и ближайшие контрольные точки</p></div></div>
+     <div class="cc-pagehead"><h3>Этапы проекта</h3></div>
      <div class="cc-card"><div class="cc-cardhead"><h4>Дорожная карта</h4><span class="cc-status">68% выполнено</span></div><div class="cc-timeline">
       <div class="cc-timelineitem"><div class="cc-tldate">10–14 ноября</div><div class="cc-tlnode"></div><div class="cc-tlcopy"><b>Брифинг и сбор вводных</b><p>Собрали задачи, аудиторию, ограничения и ожидания от кампании. <b>Завершено</b></p></div></div>
       <div class="cc-timelineitem"><div class="cc-tldate">15–22 ноября</div><div class="cc-tlnode"></div><div class="cc-tlcopy"><b>Стратегия и медиаплан</b><p>Подготовили стратегию продвижения и распределение бюджета. <b>Завершено</b></p></div></div>
@@ -407,8 +384,8 @@
      </div></div>
     </section>
     <section class="cc-page" data-cc-page="materials">
-     <div class="cc-pagehead"><div><div class="cc-eyebrow">Общий архив</div><h3>Материалы проекта</h3><p>Документы и рабочие файлы, доступные участникам проекта</p></div><button class="cc-btn primary" id="ccUpload" title="Добавить демонстрационный материал в список файлов">＋ Добавить материал</button></div>
-     <div class="cc-card"><div class="cc-cardhead"><h4>Все документы</h4><span class="cc-subtle">Обновление в реальном времени · демо</span></div>
+     <div class="cc-pagehead"><h3>Материалы проекта</h3><button class="cc-btn primary" id="ccUpload" title="Добавить демонстрационный материал в список файлов">＋ Добавить материал</button></div>
+     <div class="cc-card"><div class="cc-cardhead"><h4>Все документы</h4></div>
       <div class="cc-tablewrap"><table class="cc-table"><thead><tr><th>Название</th><th>Раздел</th><th>Дата</th><th>Автор</th><th></th></tr></thead><tbody id="ccFileTable">
        <tr><td><b>Креативная концепция_v3.pdf</b></td><td>Концепция</td><td>2 декабря</td><td>Анна Крылова</td><td><button class="cc-download" data-cc-download="Креативная концепция_v3.pdf" title="Скачать демонстрационный файл">↓</button></td></tr>
        <tr><td><b>Медиаплан_декабрь.xlsx</b></td><td>Планирование</td><td>1 декабря</td><td>Илья Соколов</td><td><button class="cc-download" data-cc-download="Медиаплан_декабрь.xlsx" title="Скачать демонстрационный файл">↓</button></td></tr>
@@ -418,15 +395,15 @@
      </div>
     </section>
     <section class="cc-page" data-cc-page="approvals">
-     <div class="cc-pagehead"><div><div class="cc-eyebrow">Обратная связь</div><h3>Согласования</h3><p>Проверьте материалы и оставьте решение для команды</p></div></div>
+     <div class="cc-pagehead"><h3>Согласования</h3></div>
      <div class="cc-card"><div class="cc-cardhead"><h4>Ожидают вашего решения</h4><span class="cc-status" id="ccApprovalStatus">2 материала</span></div><div id="ccApprovalList">
-      <div class="cc-approval" data-cc-approval="concept"><div class="cc-preview">✳</div><div><span class="cc-subtle">КОНЦЕПЦИЯ · 2 ДЕКАБРЯ</span><h5>Креативная концепция кампании</h5><p>Основная визуальная идея, ключевой слоган и примеры адаптаций для рекламных форматов.</p><div class="cc-btnrow"><button class="cc-btn primary" data-cc-approve="concept">Утвердить</button><button class="cc-btn ghost" data-cc-revise="concept">Нужны правки</button><button class="cc-btn ghost" data-cc-comment="concept">Комментарий</button></div></div></div>
-      <div class="cc-approval" data-cc-approval="media"><div class="cc-preview" style="background:linear-gradient(145deg,#d9d4f0,#fafafa 50%,#b4c36e)">▥</div><div><span class="cc-subtle">МЕДИАПЛАН · 1 ДЕКАБРЯ</span><h5>Медиаплан размещений</h5><p>Распределение бюджета по каналам, прогноз охвата и календарь размещений.</p><div class="cc-btnrow"><button class="cc-btn primary" data-cc-approve="media" title="Утвердить выбранный материал">Утвердить</button><button class="cc-btn ghost" data-cc-revise="media" title="Отправить команде запрос на доработку">Нужны правки</button><button class="cc-btn ghost" data-cc-comment="media" title="Оставить комментарий к материалу">Комментарий</button></div></div></div>
+      <div class="cc-approval" data-cc-approval="concept"><div class="cc-preview">✳</div><div><h5>Креативная концепция кампании</h5><p>Основная визуальная идея, ключевой слоган и примеры адаптаций для рекламных форматов.</p><div class="cc-btnrow"><button class="cc-btn primary" data-cc-approve="concept">Утвердить</button><button class="cc-btn ghost" data-cc-revise="concept">Нужны правки</button><button class="cc-btn ghost" data-cc-comment="concept">Комментарий</button></div></div></div>
+      <div class="cc-approval" data-cc-approval="media"><div class="cc-preview" style="background:linear-gradient(145deg,#d9d4f0,#fafafa 50%,#b4c36e)">▥</div><div><h5>Медиаплан размещений</h5><p>Распределение бюджета по каналам, прогноз охвата и календарь размещений.</p><div class="cc-btnrow"><button class="cc-btn primary" data-cc-approve="media" title="Утвердить выбранный материал">Утвердить</button><button class="cc-btn ghost" data-cc-revise="media" title="Отправить команде запрос на доработку">Нужны правки</button><button class="cc-btn ghost" data-cc-comment="media" title="Оставить комментарий к материалу">Комментарий</button></div></div></div>
      </div></div>
     </section>
     <section class="cc-page" data-cc-page="budget">
-     <div class="cc-pagehead"><div><div class="cc-eyebrow">Финансы проекта</div><h3>Бюджет</h3><p>Согласованная стоимость и распределение расходов</p></div></div>
-     <div class="cc-grid"><div class="cc-card"><div class="cc-cardhead"><h4>Общий бюджет проекта</h4><span class="cc-status">В рамках плана</span></div><div class="cc-budgettotal">2 450 000 ₽<small>Согласовано по договору № 24/06-26</small></div><div class="cc-progress"><span style="width:62%"></span></div><div class="cc-progressmeta"><span>Использовано: 1 519 000 ₽</span><span>62%</span></div></div>
+     <div class="cc-pagehead"><h3>Бюджет</h3></div>
+     <div class="cc-grid"><div class="cc-card"><div class="cc-cardhead"><h4>Общий бюджет проекта</h4><span class="cc-status">В рамках плана</span></div><div class="cc-budgettotal">2 450 000 ₽</div><div class="cc-progress"><span style="width:62%"></span></div><div class="cc-progressmeta"><span>Использовано: 1 519 000 ₽</span><span>62%</span></div></div>
       <div class="cc-card"><div class="cc-cardhead"><h4>Распределение бюджета</h4></div>
        <div class="cc-budgetrow"><div>Стратегия и креатив<div class="cc-budgetmini"><i style="width:85%"></i></div></div><span>520 000 ₽</span><span>21%</span></div>
        <div class="cc-budgetrow"><div>Продакшн<div class="cc-budgetmini"><i style="width:55%"></i></div></div><span>610 000 ₽</span><span>25%</span></div>
@@ -435,7 +412,7 @@
       </div></div>
     </section>
     <section class="cc-page" data-cc-page="team">
-     <div class="cc-pagehead"><div><div class="cc-eyebrow">Участники</div><h3>Команда проекта</h3><p>Контакты специалистов, с которыми вы взаимодействуете</p></div></div>
+     <div class="cc-pagehead"><h3>Команда проекта</h3></div>
      <div class="cc-teamgrid">
       <div class="cc-person"><div class="cc-avatar">АК</div><b>Анна Крылова</b><small>Аккаунт-директор</small><span class="cc-contact-note">Связь через личный кабинет</span></div>
       <div class="cc-person"><div class="cc-avatar" style="background:#d7c6e7">ИС</div><b>Илья Соколов</b><small>Стратег</small><span class="cc-contact-note">Связь через личный кабинет</span></div>
@@ -443,7 +420,7 @@
      </div>
     </section>
     <section class="cc-page" data-cc-page="history">
-     <div class="cc-pagehead"><div><div class="cc-eyebrow">Хронология</div><h3>История проекта</h3><p>Ключевые действия и изменения по проекту</p></div></div>
+     <div class="cc-pagehead"><h3>История проекта</h3></div>
      <div class="cc-card"><div class="cc-timeline">
       <div class="cc-timelineitem"><div class="cc-tldate">2 декабря, 14:32</div><div class="cc-tlnode"></div><div class="cc-tlcopy"><b>Загружена новая версия концепции</b><p>Анна Крылова добавила файл «Креативная концепция_v3.pdf».</p></div></div>
       <div class="cc-timelineitem"><div class="cc-tldate">1 декабря, 17:10</div><div class="cc-tlnode"></div><div class="cc-tlcopy"><b>Добавлен комментарий к медиаплану</b><p>Екатерина Морозова: «Просьба уточнить прогноз по охвату».</p></div></div>
@@ -451,14 +428,14 @@
      </div></div>
     </section>
     <section class="cc-page" data-cc-page="settings">
-     <div class="cc-pagehead"><div><div class="cc-eyebrow">Персонализация</div><h3>Оформление кабинета</h3><p>Настройте акцентный цвет интерфейса под фирменный стиль вашей компании</p></div></div>
-     <div class="cc-card"><div class="cc-settingsrow"><div><b>Готовые цветовые схемы</b><p>Меняется только акцентный цвет. Структура и контраст интерфейса остаются прежними.</p></div><div class="cc-swatches">
+     <div class="cc-pagehead"><h3>Оформление кабинета</h3></div>
+     <div class="cc-card"><div class="cc-settingsrow"><div><b>Готовые цветовые схемы</b></div><div class="cc-swatches">
       <button class="cc-swatch selected" style="background:#d9ff3f" data-cc-color="#d9ff3f" aria-label="Лаймовый"></button>
       <button class="cc-swatch" style="background:#b8a5f5" data-cc-color="#b8a5f5" aria-label="Лавандовый"></button>
       <button class="cc-swatch" style="background:#83d9c2" data-cc-color="#83d9c2" aria-label="Мятный"></button>
       <button class="cc-swatch" style="background:#ffb28a" data-cc-color="#ffb28a" aria-label="Персиковый"></button>
       <button class="cc-swatch" style="background:#8fc5f5" data-cc-color="#8fc5f5" aria-label="Голубой"></button>
-     </div></div><div class="cc-settingsrow"><div><b>Собственный цвет</b><p>Выберите оттенок по палитре или введите HEX-код через системный выбор цвета.</p></div><input class="cc-colorpicker" id="ccCustomColor" title="Выбрать собственный акцентный цвет" type="color" value="#d9ff3f" aria-label="Выбрать собственный цвет"></div><div class="cc-settingsrow"><div><b>Вернуть исходное оформление</b><p>Восстановить фирменный акцентный цвет кабинета.</p></div><button class="cc-btn" id="ccResetColor" title="Вернуть исходный акцентный цвет">Сбросить цвет</button></div></div>
+     </div></div><div class="cc-settingsrow"><div><b>Собственный цвет</b></div><input class="cc-colorpicker" id="ccCustomColor" title="Выбрать собственный акцентный цвет" type="color" value="#d9ff3f" aria-label="Выбрать собственный цвет"></div><div class="cc-settingsrow"><button class="cc-btn" id="ccResetColor" title="Вернуть исходный акцентный цвет">Сбросить цвет</button></div></div>
     </section>
    </div>
   </div>
@@ -520,15 +497,15 @@
 (function(){
  const root=document.getElementById('ccApp');if(!root)return;
  const projects={
-  campaign:{name:'Рекламная кампания',subtitle:'Запуск сезонной кампании · Москва, 2026',progress:68,days:18,files:24,status:'В работе',meta:'NOVA · Договор № 24/06-26'},
-  brand:{name:'Сайт для бренда',subtitle:'Разработка корпоративного сайта · 2026',progress:42,days:34,files:16,status:'В разработке',meta:'NOVA · Договор № 18/09-26'},
-  rebrand:{name:'Ребрендинг',subtitle:'Обновление визуальной платформы · 2026',progress:85,days:7,files:31,status:'Финальный этап',meta:'NOVA · Договор № 11/10-26'}
+  campaign:{name:'Рекламная кампания',progress:68,days:18,files:24,status:'В работе'},
+  brand:{name:'Сайт для бренда',progress:42,days:34,files:16,status:'В разработке'},
+  rebrand:{name:'Ребрендинг',progress:85,days:7,files:31,status:'Финальный этап'}
  };
  let current='campaign',approved=new Set(),pending=null,toastTimer;
  const $=id=>document.getElementById(id);
  function toast(s){const t=$('ccToast');t.textContent=s;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2600)}
  function go(id){document.querySelectorAll('[data-cc-page]').forEach(p=>p.classList.toggle('active',p.dataset.ccPage===id));document.querySelectorAll('[data-cc-nav]').forEach(b=>b.classList.toggle('active',b.dataset.ccNav===id));}
- function project(id){current=id;const p=projects[id];document.querySelectorAll('[data-cc-project]').forEach(b=>b.classList.toggle('active',b.dataset.ccProject===id));$('ccTitle').textContent=p.name;$('ccSubtitle').textContent=p.subtitle;$('ccProjectCard').textContent=p.name;$('ccProjectMeta').textContent=p.meta;$('ccProgress').innerHTML=p.progress+'<em>%</em>';$('ccProgressBar').style.width=p.progress+'%';$('ccProgressText').textContent=p.progress+'%';$('ccDays').innerHTML=p.days+'<em>дней</em>';$('ccFilesMetric').innerHTML=p.files+'<em>файла</em>';$('ccStatus').textContent=p.status;$('ccProjectCard').textContent=p.name;toast('Открыт проект «'+p.name+'»')}
+ function project(id){current=id;const p=projects[id];document.querySelectorAll('[data-cc-project]').forEach(b=>b.classList.toggle('active',b.dataset.ccProject===id));$('ccTitle').textContent=p.name;$('ccProgress').innerHTML=p.progress+'<em>%</em>';$('ccProgressBar').style.width=p.progress+'%';$('ccProgressText').textContent=p.progress+'%';$('ccDays').innerHTML=p.days+'<em>дней</em>';$('ccFilesMetric').innerHTML=p.files+'<em>файла</em>';$('ccStatus').textContent=p.status;toast('Открыт проект «'+p.name+'»')}
  function modal(title,desc,callback){pending=callback;$('ccModalTitle').textContent=title;$('ccModalDesc').textContent=desc;$('ccModalInput').value='';$('ccModal').classList.add('show');$('ccModalInput').focus()}
  function refreshApprovals(){document.querySelectorAll('[data-cc-approval]').forEach(el=>{el.style.display=approved.has(el.dataset.ccApproval)?'none':''});const n=2-approved.size,pl=n===1?'материал':n>0&&n<5?'материала':'материалов';$('ccApprovalCount').textContent=n;$('ccApprovalMetric').innerHTML=String(n).padStart(2,'0')+'<em>'+pl+'</em>';$('ccApprovalStatus').textContent=n?(n===1?'1 материал':n+' материала'):'Всё согласовано'}
  function download(name){const txt='Демонстрационный файл личного кабинета\\n\\nНазвание: '+name+'\\nПроект: '+projects[current].name+'\\n\\nЭто пример файла для интерактивного прототипа.';const blob=new Blob([txt],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name.replace(/\\.[^.]+$/,'')+'_demo.txt';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);toast('Скачан демонстрационный файл: '+name)}
