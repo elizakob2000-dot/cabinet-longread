@@ -86,7 +86,9 @@ svg { flex: none; }
   stroke-linejoin: round;
 }
 
-/* Кнопки */
+/* Кнопки. Наведение и нажатие едины для всего сайта, эталон — кнопка «На главную»
+   в шапке: контурная кнопка заливается лаймом, уже лаймовая инвертируется,
+   при нажатии любая кнопка слегка «утапливается». */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -101,17 +103,24 @@ svg { flex: none; }
   font: 600 16px / 1.2 var(--font);
   text-decoration: none;
   cursor: pointer;
-  transition: background-color var(--dur-micro) var(--ease), color var(--dur-micro) var(--ease), transform var(--dur-micro) var(--ease);
+  transition: background-color var(--dur-short) var(--ease), color var(--dur-short) var(--ease), border-color var(--dur-short) var(--ease), transform var(--dur-micro) var(--ease);
 }
 .btn:hover { background: var(--on-lime); color: var(--lime); }
-.btn:active { transform: translateY(1px); }
 
 .btn--line {
   background: transparent;
   border-color: var(--ink);
   color: var(--ink);
 }
-.btn--line:hover { background: var(--ink); color: var(--paper); }
+.btn--line:hover { background: var(--lime); border-color: var(--on-lime); color: var(--on-lime); }
+
+/* единое нажатие: все кнопки сайта, включая демо-контролы макетов */
+.btn:active, .more:active, .back-link:active, .nav .nav__cta:active, .next__link:active,
+.link-btn:active, .menu-toggle:active, .hero__pause:active, .k-item:active,
+.demo__side button:active, .cc-nav button:active, .cc-btn:active, .cc-iconbtn:active,
+.cc-projects button:active, [data-cc-project]:active, .cc-swatch:active, .cc-task button:active {
+  transform: translateY(1px);
+}
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

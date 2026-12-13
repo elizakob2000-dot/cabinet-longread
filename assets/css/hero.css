@@ -187,7 +187,7 @@ html:not(.js) .hero__hint { display: none; }
   border: 1px solid var(--rule);
   border-radius: 50%;
   cursor: pointer;
-  transition: color var(--dur-micro) var(--ease), border-color var(--dur-micro) var(--ease);
+  transition: color var(--dur-micro) var(--ease), border-color var(--dur-micro) var(--ease), transform var(--dur-micro) var(--ease);
 }
 .hero__pause:hover { color: var(--ink); border-color: var(--ink); }
 .hero__pause svg { width: 16px; height: 16px; fill: currentColor; stroke: none; }

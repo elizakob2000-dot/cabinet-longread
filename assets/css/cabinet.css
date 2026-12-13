@@ -152,7 +152,7 @@
   font: inherit;
   text-align: left;
   cursor: pointer;
-  transition: background-color var(--dur-short) var(--ease), opacity var(--dur-short) var(--ease);
+  transition: background-color var(--dur-short) var(--ease), opacity var(--dur-short) var(--ease), transform var(--dur-micro) var(--ease);
 }
 .k-item:hover, .k-item.k-act { background: var(--paper-2); }
 .k-cn {

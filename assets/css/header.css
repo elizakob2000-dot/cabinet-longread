@@ -47,6 +47,7 @@
   transition: transform var(--dur-short) var(--ease);
 }
 .brand:hover::before { transform: scale(1.25); }
+.brand:active::before { transform: scale(1.05); }
 
 /* левая группа шапки: логотип и кнопка возврата на главную */
 .header-left {
@@ -67,7 +68,7 @@
   font-size: 14px;
   font-weight: 600;
   white-space: nowrap;
-  transition: background var(--dur-short) var(--ease), border-color var(--dur-short) var(--ease), color var(--dur-short) var(--ease);
+  transition: background var(--dur-short) var(--ease), border-color var(--dur-short) var(--ease), color var(--dur-short) var(--ease), transform var(--dur-micro) var(--ease);
 }
 .back-link svg { flex: none; transition: transform var(--dur-short) var(--ease); }
 .back-link:hover,
@@ -77,6 +78,7 @@
   color: var(--on-lime);
 }
 .back-link:hover svg { transform: translateX(-3px); }
+.back-link:active { transform: translateY(1px); }
 
 /* на телефоне кнопка возврата компактнее, но остаётся видимой рядом с меню */
 @media (max-width: 700px) {
@@ -223,6 +225,7 @@
     background: transparent;
     color: var(--ink);
     cursor: pointer;
+    transition: transform var(--dur-micro) var(--ease);
   }
   .menu-toggle span {
     display: block;
