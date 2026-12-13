@@ -186,6 +186,8 @@
   background: var(--lime);
   border-color: var(--on-lime);
 }
+/* тонкий разделитель между разделами страницы и переходами на другие страницы */
+.side-nav .sn-sep { flex: none; width: 14px; height: 1px; margin: 4px 8px; background: var(--rule); }
 
 @media (max-width: 700px) {
   .brand { width: 40px; height: 40px; margin-left: -8px; }
