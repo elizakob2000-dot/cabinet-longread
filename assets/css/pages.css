@@ -38,14 +38,15 @@
 
 /* «3 плюса» на странице прототипа */
 .plus { border-top: 1px solid var(--ink); }
-.plus li { display: grid; grid-template-columns: 56px minmax(0, 1fr) minmax(0, 1.2fr); gap: var(--space-lg); align-items: start; padding: var(--space-lg) 0; border-bottom: 1px solid var(--rule); transition: background-color var(--dur-short) var(--ease); }
+.plus li { display: grid; grid-template-columns: 56px minmax(0, 1fr) minmax(0, 1.2fr); gap: var(--space-lg); align-items: start; padding: var(--space-lg) 0; border-bottom: 1px solid var(--rule); transition: background-color var(--dur-short) var(--ease), opacity var(--dur-short) var(--ease); }
 .plus__n { display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid var(--ink); border-radius: var(--radius); font: 600 18px / 1 var(--font); transition: transform var(--dur-long) var(--ease) var(--d, 0s), background-color var(--dur-short) var(--ease), color var(--dur-short) var(--ease), border-color var(--dur-short) var(--ease); }
 .js .plus .rv:not(.in) .plus__n { transform: scale(.5); }
-.plus h3 { font-size: clamp(24px, 2.6vw, 38px); font-weight: 300; line-height: 1.1; letter-spacing: -0.03em; transition: transform var(--dur-short) var(--ease); }
+.plus h3 { font-size: clamp(24px, 2.6vw, 38px); font-weight: 300; line-height: 1.1; letter-spacing: -0.03em; }
 .plus p { max-width: 28em; color: var(--muted); }
-.plus li:hover { background: var(--paper); }
-.plus li:hover .plus__n { background: var(--lime); color: var(--on-lime); border-color: var(--lime); }
-.plus li:hover h3 { transform: translateX(6px); }
+/* Ховер — как «Всё в одном кабинете» на главной: плашка paper-2, номер лаймом, остальные строки притушены */
+.plus:hover li:not(:hover) { opacity: 0.5; }
+.plus li:hover { background: var(--paper-2); }
+.plus li:hover .plus__n { background: var(--lime); color: var(--on-lime); border-color: var(--on-lime); }
 
 .msg-err { display: flex; align-items: flex-start; gap: 8px; font-weight: 600; }
 .msg-err i { display: inline-grid; place-items: center; flex: none; width: 20px; height: 20px; border: 1.5px solid var(--ink); border-radius: 50%; font-size: 12px; font-style: normal; }
