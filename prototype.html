@@ -50,8 +50,7 @@
 .cc-avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#e4c9b9;color:#3b2b24;font-weight:800;font-size:11px;flex:none}
 .cc-manager b{font-size:10px;display:block}.cc-manager small{color:#a5a79f;font-size:9px}
 .cc-main{min-width:0;padding:23px 26px 30px}
-.cc-topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:25px}
-.cc-crumb{color:var(--cc-muted);font-size:10px}
+.cc-topbar{display:flex;align-items:center;justify-content:flex-end;gap:14px;margin-bottom:25px}
 .cc-topactions{display:flex;align-items:center;gap:8px}
 .cc-search{position:relative}.cc-search input{width:190px;border:1px solid var(--cc-line);border-radius:var(--radius);background:#fff;padding:9px 13px 9px 32px;outline:none;font-size:10px}
 .cc-search:before{content:'⌕';position:absolute;left:12px;top:3px;font-size:20px;color:#777}
@@ -170,7 +169,7 @@
 .cc-manager b{font-size:11px}.cc-manager small{font-size:10px}
 .cc-main{padding:30px 34px 38px}
 .cc-topbar{margin-bottom:30px}
-.cc-crumb,.cc-date{font-size:12px}
+.cc-date{font-size:12px}
 .cc-search input{width:220px;padding:11px 14px 11px 36px;font-size:12px}
 .cc-iconbtn{width:39px;height:39px}
 .cc-profile b{font-size:12px}.cc-profile small{font-size:10px}
@@ -350,7 +349,7 @@
     <div class="cc-sidebottom"><div class="cc-manager"><div class="cc-avatar">АК</div><div><b>Анна Крылова</b><small>Ваш менеджер</small></div></div></div>
    </aside>
    <div class="cc-main">
-    <div class="cc-topbar"><span class="cc-crumb">Клиентский портал&nbsp; / &nbsp;<b id="ccCrumb">Обзор</b></span><div class="cc-topactions">
+    <div class="cc-topbar"><div class="cc-topactions">
      <label class="cc-search"><input id="ccSearch" title="Введите название раздела и нажмите Enter, чтобы перейти к нему" type="search" placeholder="Поиск по кабинету" aria-label="Поиск по кабинету"></label>
      <button class="cc-iconbtn" id="ccNotifications" title="Посмотреть последние уведомления по проекту" aria-label="Уведомления">♧<i class="cc-dot"></i></button>
      <div class="cc-profile"><div class="cc-avatar">ЕМ</div><div><b>Екатерина Морозова</b></div></div>
@@ -525,7 +524,7 @@
  let current='campaign',approved=new Set(),pending=null,toastTimer;
  const $=id=>document.getElementById(id);
  function toast(s){const t=$('ccToast');t.textContent=s;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2600)}
- function go(id){document.querySelectorAll('[data-cc-page]').forEach(p=>p.classList.toggle('active',p.dataset.ccPage===id));document.querySelectorAll('[data-cc-nav]').forEach(b=>b.classList.toggle('active',b.dataset.ccNav===id));const b=document.querySelector('[data-cc-nav="'+id+'"]');$('ccCrumb').textContent=b?b.textContent.trim():'Обзор';}
+ function go(id){document.querySelectorAll('[data-cc-page]').forEach(p=>p.classList.toggle('active',p.dataset.ccPage===id));document.querySelectorAll('[data-cc-nav]').forEach(b=>b.classList.toggle('active',b.dataset.ccNav===id));}
  function project(id){current=id;const p=projects[id];document.querySelectorAll('[data-cc-project]').forEach(b=>b.classList.toggle('active',b.dataset.ccProject===id));$('ccTitle').textContent=p.name;$('ccSubtitle').textContent=p.subtitle;$('ccProjectCard').textContent=p.name;$('ccProjectMeta').textContent=p.meta;$('ccProgress').innerHTML=p.progress+'<em>%</em>';$('ccProgressBar').style.width=p.progress+'%';$('ccProgressText').textContent=p.progress+'%';$('ccDays').innerHTML=p.days+'<em>дней</em>';$('ccFilesMetric').innerHTML=p.files+'<em>файла</em>';$('ccStatus').textContent=p.status;$('ccProjectCard').textContent=p.name;toast('Открыт проект «'+p.name+'»')}
  function modal(title,desc,callback){pending=callback;$('ccModalTitle').textContent=title;$('ccModalDesc').textContent=desc;$('ccModalInput').value='';$('ccModal').classList.add('show');$('ccModalInput').focus()}
  function refreshApprovals(){document.querySelectorAll('[data-cc-approval]').forEach(el=>{el.style.display=approved.has(el.dataset.ccApproval)?'none':''});const n=2-approved.size;$('ccApprovalCount').textContent=n;$('ccApprovalMetric').innerHTML=String(n).padStart(2,'0')+'<em>материала</em>';$('ccApprovalStatus').textContent=n?n+' материала':'Всё согласовано'}
