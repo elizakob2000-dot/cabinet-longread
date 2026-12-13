@@ -12,6 +12,7 @@
   color: var(--on-lime);
   border: 1px solid var(--on-lime);
   border-radius: var(--radius);
+  transition: background-color var(--dur-short) var(--ease), color var(--dur-short) var(--ease), transform var(--dur-micro) var(--ease);
 }
 .nav .nav__cta:hover { background: var(--on-lime); color: var(--lime); }
 .nav .nav__cta:hover span { text-decoration: none; }
@@ -28,9 +29,11 @@
   line-height: 1.05;
   letter-spacing: -0.04em;
   text-decoration: none;
+  transition: transform var(--dur-micro) var(--ease);
 }
-.next__link .icon { width: 0.8em; height: 0.8em; }
+.next__link .icon { width: 0.8em; height: 0.8em; transition: transform var(--dur-short) var(--ease); }
 .next__link:hover span { background: var(--lime); color: var(--on-lime); }
+.next__link:hover .icon { transform: translateX(0.12em); }
 .next__more { font-weight: 600; text-underline-offset: 0.3em; }
 
 /* «3 плюса» на странице прототипа */
@@ -43,7 +46,7 @@
 .msg-err { display: flex; align-items: flex-start; gap: 8px; font-weight: 600; }
 .msg-err i { display: inline-grid; place-items: center; flex: none; width: 20px; height: 20px; border: 1.5px solid var(--ink); border-radius: 50%; font-size: 12px; font-style: normal; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md); margin-top: var(--space-lg); }
-.link-btn { padding: 0; background: none; border: 0; color: var(--ink); font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 0.3em; cursor: pointer; min-height: 44px; }
+.link-btn { padding: 0; background: none; border: 0; color: var(--ink); font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 0.3em; cursor: pointer; min-height: 44px; transition: transform var(--dur-micro) var(--ease); }
 
 /* демо кабинета: проекты, этапы, материалы, утверждение макетов */
 .demo { overflow: hidden; background: var(--card); border: 1px solid var(--ink); border-radius: var(--radius); }
@@ -52,7 +55,7 @@
 .demo__app { display: grid; grid-template-columns: minmax(170px, 24%) 1fr; }
 .demo__side { display: grid; gap: 4px; align-content: start; padding: 14px; background: var(--paper-2); border-right: 1px solid var(--rule); }
 .demo__side p { margin-bottom: 4px; font-weight: 600; font-size: 14px; }
-.demo__side button { min-height: 44px; padding: 8px 10px; background: none; border: 0; border-radius: var(--radius); color: var(--muted); font: inherit; font-size: 14px; text-align: left; cursor: pointer; }
+.demo__side button { min-height: 44px; padding: 8px 10px; background: none; border: 0; border-radius: var(--radius); color: var(--muted); font: inherit; font-size: 14px; text-align: left; cursor: pointer; transition: background-color var(--dur-short) var(--ease), color var(--dur-short) var(--ease), transform var(--dur-micro) var(--ease); }
 .demo__side button[aria-current="true"] { background: var(--card); color: var(--ink); font-weight: 600; }
 .demo__main { display: grid; gap: 12px; align-content: start; min-height: 380px; padding: 16px; background: var(--paper-2); }
 .zone { padding: 14px; background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius); }
@@ -75,10 +78,11 @@
 
 /* внедрение: варианты */
 .variants { display: grid; gap: var(--space-lg); grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.variants li { padding-top: var(--space-md); border-top: 1px solid var(--ink); }
+.variants li { display: flex; flex-direction: column; padding-top: var(--space-md); border-top: 1px solid var(--rule); }
 .variants h3 { margin-bottom: var(--space-xs); font-size: clamp(22px, 2.2vw, 28px); font-weight: 400; letter-spacing: -0.03em; line-height: 1.15; }
-.variants p { max-width: 26em; color: var(--muted); }
-.variants .more { margin-top: var(--space-md); }
+.variants p { max-width: 26em; margin-bottom: var(--space-md); color: var(--muted); }
+/* кнопки обеих карточек стоят на одном уровне: «прижаты» к низу карточки */
+.variants .more { margin-top: auto; }
 
 /* «Внедрение»: с главной видны только варианты (этапы там уже показаны); иначе сначала этапы, потом варианты */
 .h-var { display: none; }
@@ -128,12 +132,13 @@
   min-height: 52px; padding: 0 var(--space-lg);
   border: 1px solid var(--ink); border-radius: var(--radius);
   color: var(--ink); font: 600 16px / 1.2 var(--font); text-decoration: none; cursor: pointer;
-  transition: background-color var(--dur-micro) var(--ease), color var(--dur-micro) var(--ease);
+  transition: background-color var(--dur-short) var(--ease), color var(--dur-short) var(--ease), border-color var(--dur-short) var(--ease), transform var(--dur-micro) var(--ease);
 }
-.more .icon { width: 18px; height: 18px; flex: none; }
-.more:hover { background: var(--ink); color: var(--paper); }
+.more .icon { width: 18px; height: 18px; flex: none; transition: transform var(--dur-short) var(--ease); }
+.more:hover { background: var(--lime); border-color: var(--on-lime); color: var(--on-lime); }
+.more:hover .icon { transform: translateX(3px); }
 .more--main { background: var(--lime); border-color: var(--on-lime); color: var(--on-lime); }
-.more--main:hover { background: var(--on-lime); color: var(--lime); }
+.more--main:hover { background: var(--on-lime); border-color: var(--on-lime); color: var(--lime); }
 .more-row { margin-top: var(--space-lg); }
 
 /* разделы страниц в шапке: выпадают при наведении и с клавиатуры */

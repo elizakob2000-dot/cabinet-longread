@@ -95,12 +95,12 @@
 
 /* итоговое состояние (без скрипта и при «меньше движения»): всё горит */
 .road__step::before, .road__goal .road__flag { background: var(--lime); border-color: var(--on-lime); color: var(--on-lime); }
-.road > li:not(:last-child)::after { background: var(--ink); }
+.road > li:not(:last-child)::after { background: var(--muted); }
 
 /* с JS узлы и линии зажигаются по очереди, когда блок виден */
 .js .road:not(.in) .road__step::before,
 .js .road:not(.in) .road__goal .road__flag { background: var(--paper); border-color: var(--ink); color: var(--ink); }
-.js .road > li:not(:last-child)::after { background: linear-gradient(var(--ink), var(--ink)) no-repeat 0 0 / 0% 100%, var(--rule); transition: background-size 0.7s var(--ease); }
+.js .road > li:not(:last-child)::after { background: linear-gradient(var(--muted), var(--muted)) no-repeat 0 0 / 0% 100%, var(--rule); transition: background-size 0.7s var(--ease); }
 .js .road.in > li:not(:last-child)::after { background-size: 100% 100%, auto; }
 .js .road.in .road__step:nth-child(1)::before { transition-delay: 0.1s; }
 .js .road.in .road__step:nth-child(1)::after { transition-delay: 0.3s; }
@@ -111,7 +111,7 @@
 .js .road.in .road__goal .road__flag { transition-delay: 2.8s; }
 @media (prefers-reduced-motion: reduce) {
   .js .road:not(.in) .road__step::before, .js .road:not(.in) .road__goal .road__flag { background: var(--lime); border-color: var(--on-lime); color: var(--on-lime); }
-  .js .road > li:not(:last-child)::after { background: var(--ink); }
+  .js .road > li:not(:last-child)::after { background: var(--muted); }
 }
 
 @media (max-width: 959px) {
@@ -124,7 +124,7 @@
     width: 2px;
     height: calc(100% + var(--space-xl) - var(--node) + 0px);
   }
-  .js .road > li:not(:last-child)::after { background: linear-gradient(var(--ink), var(--ink)) no-repeat 0 0 / 100% 0%, var(--rule); transition: background-size 0.7s var(--ease); }
+  .js .road > li:not(:last-child)::after { background: linear-gradient(var(--muted), var(--muted)) no-repeat 0 0 / 100% 0%, var(--rule); transition: background-size 0.7s var(--ease); }
   .js .road.in > li:not(:last-child)::after { background-size: 100% 100%, auto; }
   .road h3 { padding-top: 8px; }
 }
