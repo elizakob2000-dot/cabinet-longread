@@ -295,7 +295,6 @@
   <div class="container">
     <div class="header-left">
       <a class="brand" href="index.html" aria-label="На главную"></a>
-      <a class="back-link" href="index.html"><svg class="back-ico" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M8.8 2.6 4.4 7l4.4 4.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>На главную</a>
     </div>
     <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="site-navigation"><span></span><span></span><span></span></button>
     <nav class="nav" id="site-navigation" aria-label="Основная навигация">
@@ -531,7 +530,7 @@
  function go(id){document.querySelectorAll('[data-cc-page]').forEach(p=>p.classList.toggle('active',p.dataset.ccPage===id));document.querySelectorAll('[data-cc-nav]').forEach(b=>b.classList.toggle('active',b.dataset.ccNav===id));}
  function project(id){current=id;const p=projects[id];document.querySelectorAll('[data-cc-project]').forEach(b=>b.classList.toggle('active',b.dataset.ccProject===id));$('ccTitle').textContent=p.name;$('ccSubtitle').textContent=p.subtitle;$('ccProjectCard').textContent=p.name;$('ccProjectMeta').textContent=p.meta;$('ccProgress').innerHTML=p.progress+'<em>%</em>';$('ccProgressBar').style.width=p.progress+'%';$('ccProgressText').textContent=p.progress+'%';$('ccDays').innerHTML=p.days+'<em>дней</em>';$('ccFilesMetric').innerHTML=p.files+'<em>файла</em>';$('ccStatus').textContent=p.status;$('ccProjectCard').textContent=p.name;toast('Открыт проект «'+p.name+'»')}
  function modal(title,desc,callback){pending=callback;$('ccModalTitle').textContent=title;$('ccModalDesc').textContent=desc;$('ccModalInput').value='';$('ccModal').classList.add('show');$('ccModalInput').focus()}
- function refreshApprovals(){document.querySelectorAll('[data-cc-approval]').forEach(el=>{el.style.display=approved.has(el.dataset.ccApproval)?'none':''});const n=2-approved.size;$('ccApprovalCount').textContent=n;$('ccApprovalMetric').innerHTML=String(n).padStart(2,'0')+'<em>материала</em>';$('ccApprovalStatus').textContent=n?n+' материала':'Всё согласовано'}
+ function refreshApprovals(){document.querySelectorAll('[data-cc-approval]').forEach(el=>{el.style.display=approved.has(el.dataset.ccApproval)?'none':''});const n=2-approved.size,pl=n===1?'материал':n>0&&n<5?'материала':'материалов';$('ccApprovalCount').textContent=n;$('ccApprovalMetric').innerHTML=String(n).padStart(2,'0')+'<em>'+pl+'</em>';$('ccApprovalStatus').textContent=n?(n===1?'1 материал':n+' материала'):'Всё согласовано'}
  function download(name){const txt='Демонстрационный файл личного кабинета\\n\\nНазвание: '+name+'\\nПроект: '+projects[current].name+'\\n\\nЭто пример файла для интерактивного прототипа.';const blob=new Blob([txt],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name.replace(/\\.[^.]+$/,'')+'_demo.txt';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);toast('Скачан демонстрационный файл: '+name)}
  function setColor(color){root.style.setProperty('--cc-accent',color);document.querySelectorAll('[data-cc-color]').forEach(b=>b.classList.toggle('selected',b.dataset.ccColor.toLowerCase()===color.toLowerCase()));$('ccCustomColor').value=color;try{localStorage.setItem('ccAccent',color)}catch(e){}}
  root.addEventListener('click',e=>{
@@ -544,7 +543,6 @@
   const revise=e.target.closest('[data-cc-revise]');if(revise){modal('Запросить доработку','Опишите, что нужно изменить. Комментарий будет передан команде проекта.',v=>{approved.add(revise.dataset.ccRevise);refreshApprovals();toast('Запрос на доработку добавлен.')});return}
   const comment=e.target.closest('[data-cc-comment]');if(comment){modal('Комментарий к материалу','Оставьте комментарий для команды агентства.',v=>toast('Комментарий добавлен к материалу.'));return}
  });
- document.querySelectorAll('[data-cc-goto]').forEach(b=>{});
  $('ccModalCancel').onclick=()=>$('ccModal').classList.remove('show');
  $('ccModalConfirm').onclick=()=>{const v=$('ccModalInput').value.trim();if(!v){toast('Добавьте комментарий перед отправкой.');return}$('ccModal').classList.remove('show');if(pending)pending(v);pending=null};
  $('ccNotifications').onclick=()=>modal('Уведомления','Новые события: загружена версия концепции; обновлён медиаплан; скоро срок согласования.',v=>toast('Уведомления просмотрены.'));
