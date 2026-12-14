@@ -12,6 +12,8 @@
   var pause = hero.querySelector('.hero__pause');
   var live = document.getElementById('heroLive');
   var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* сенсорный экран: прокрутка пальцем не должна ни запускать сцену, ни гонять её по кругу */
+  var coarse = matchMedia('(hover: none), (pointer: coarse)').matches;
 
   var UP = 2800;     /* мс от начала до плашки */
   var DOWN = 1100;   /* мс на возврат, если курсор ушёл раньше времени */
@@ -82,7 +84,8 @@
     extras.forEach(function (li) { li.classList.add('on'); });
     stage.classList.add('is-active');
     setDone(true);
-    looping = true;   /* после первого раза цикл идёт сам */
+    looping = !coarse;   /* на компьютере после первого показа цикл идёт сам; на сенсорном — один показ на нажатие */
+    if (coarse) auto = false;
     if (!announced && live) { live.textContent = 'Почта, мессенджеры и таблицы собрались в личный кабинет.'; announced = true; }
   }
   function enterReset() { state = 'reset'; setDone(false); }
@@ -121,7 +124,12 @@
     if (reduced) { enterHold(); looping = false; return; }
     run();
   }
-  stage.addEventListener('pointerenter', function (e) { start(e.pointerType === 'mouse' || e.pointerType === 'pen' ? 'hover' : 'auto'); });
+  /* наведение запускает сцену только мышью и пером: палец, легший на сцену при прокрутке,
+     раньше включал её прямо в скролле, а на подъёме пальца картинки исчезали — это и было «рывками» */
+  stage.addEventListener('pointerenter', function (e) {
+    if (e.pointerType === 'touch') return;
+    start('hover');
+  });
   stage.addEventListener('pointerleave', function () { hover = false; run(); });
   stage.addEventListener('click', function () { start('auto'); });
   stage.addEventListener('keydown', function (e) {
