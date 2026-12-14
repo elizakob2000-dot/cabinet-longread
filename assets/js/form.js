@@ -1,5 +1,7 @@
-/* Форма заявки: пусто, ошибка, успех. Заявка уходит на сервис приёма заявок (адрес в config.js).
-   Получилось: окно «Заявка отправлена». Не получилось: окно с контактами для прямой связи. */
+/* Форма заявки: пусто, ошибка, успех. Заявка уходит POST-запросом в Google Форму
+   (адрес и номера полей — в assets/js/config.js), ответ владельцу формы приходит
+   письмом. Получилось: окно «Заявка отправлена». Не получилось: окно с контактами
+   для прямой связи. */
 (function () {
   var form = document.getElementById('applyForm');
   if (!form) return;
@@ -20,15 +22,50 @@
 
   function payload() {
     var v = function (id) { return document.getElementById(id).value.trim(); };
-    return { name: v('f-name'), agency: v('f-agency'), contact: v('f-contact'), comment: v('f-comment'), _subject: 'Заявка на пилот личного кабинета' };
+    return { name: v('f-name'), agency: v('f-agency'), contact: v('f-contact'), comment: v('f-comment') };
   }
 
-  /* отправка: промис «получилось» или «нет» */
+  /* отправка в Google Форму: обычный POST в скрытый iframe, страница не перезагружается.
+     Google отдаёт заглушку «ответ записан», её загрузка и означает успех. */
   function send(data) {
-    var url = (window.SITE_CONFIG || {}).formEndpoint;
-    if (!url) return Promise.reject(new Error('адрес формы не задан'));
-    return fetch(url, { method: 'POST', headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
-      .then(function (r) { if (!r.ok) throw new Error('ответ ' + r.status); });
+    var cfg = (window.SITE_CONFIG || {}).googleForm;
+    if (!cfg || !cfg.action || !cfg.fields) return Promise.reject(new Error('форма не подключена'));
+    return new Promise(function (resolve, reject) {
+      var frameName = 'applyTarget';
+      var frame = document.createElement('iframe');
+      frame.name = frameName;
+      frame.style.display = 'none';
+      document.body.appendChild(frame);
+
+      var finished = false;
+      function finish(ok, err) {
+        if (finished) return;
+        finished = true;
+        setTimeout(function () { frame.remove(); }, 100);
+        if (ok) resolve(); else reject(err || new Error('отправка не удалась'));
+      }
+      /* страница-заглушка Google загрузилась — ответ записан */
+      frame.addEventListener('load', function () { finish(true); });
+      /* сеть молчит слишком долго — считаем ошибкой */
+      setTimeout(function () { finish(false, new Error('таймаут отправки')); }, 15000);
+
+      var f = document.createElement('form');
+      f.action = cfg.action;
+      f.method = 'POST';
+      f.target = frameName;
+      ['name', 'agency', 'contact', 'comment'].forEach(function (k) {
+        var entry = cfg.fields[k];
+        if (!entry) return;
+        var input = document.createElement('input');
+        input.type = 'hidden';
+        input.name = entry;
+        input.value = data[k] || '';
+        f.appendChild(input);
+      });
+      document.body.appendChild(f);
+      f.submit();
+      setTimeout(function () { if (f.parentNode) f.parentNode.removeChild(f); }, 5000);
+    });
   }
 
   function open(dlg) {
