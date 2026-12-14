@@ -25,46 +25,32 @@
     return { name: v('f-name'), agency: v('f-agency'), contact: v('f-contact'), comment: v('f-comment') };
   }
 
-  /* отправка в Google Форму: обычный POST в скрытый iframe, страница не перезагружается.
-     Google отдаёт заглушку «ответ записан», её загрузка и означает успех. */
+  /* отправка в Google Форму: no-cors POST. Ответ с чужого домена непрозрачен
+     (прочитать его нельзя), но само разрешение fetch означает, что запрос дошёл
+     и сервер его принял. Если сеть недоступна — fetch падает, и посетитель видит
+     честное окно ошибки с контактами. */
   function send(data) {
     var cfg = (window.SITE_CONFIG || {}).googleForm;
     if (!cfg || !cfg.action || !cfg.fields) return Promise.reject(new Error('форма не подключена'));
-    return new Promise(function (resolve, reject) {
-      var frameName = 'applyTarget';
-      var frame = document.createElement('iframe');
-      frame.name = frameName;
-      frame.style.display = 'none';
-      document.body.appendChild(frame);
+    if (navigator.onLine === false) return Promise.reject(new Error('нет сети'));
 
+    var body = new URLSearchParams();
+    ['name', 'agency', 'contact', 'comment'].forEach(function (k) {
+      if (cfg.fields[k]) body.append(cfg.fields[k], data[k] || '');
+    });
+
+    return new Promise(function (resolve, reject) {
       var finished = false;
       function finish(ok, err) {
         if (finished) return;
         finished = true;
-        setTimeout(function () { frame.remove(); }, 100);
         if (ok) resolve(); else reject(err || new Error('отправка не удалась'));
       }
-      /* страница-заглушка Google загрузилась — ответ записан */
-      frame.addEventListener('load', function () { finish(true); });
       /* сеть молчит слишком долго — считаем ошибкой */
       setTimeout(function () { finish(false, new Error('таймаут отправки')); }, 15000);
-
-      var f = document.createElement('form');
-      f.action = cfg.action;
-      f.method = 'POST';
-      f.target = frameName;
-      ['name', 'agency', 'contact', 'comment'].forEach(function (k) {
-        var entry = cfg.fields[k];
-        if (!entry) return;
-        var input = document.createElement('input');
-        input.type = 'hidden';
-        input.name = entry;
-        input.value = data[k] || '';
-        f.appendChild(input);
-      });
-      document.body.appendChild(f);
-      f.submit();
-      setTimeout(function () { if (f.parentNode) f.parentNode.removeChild(f); }, 5000);
+      fetch(cfg.action, { method: 'POST', mode: 'no-cors', body: body })
+        .then(function () { finish(true); })
+        .catch(function (e) { finish(false, e); });
     });
   }
 
