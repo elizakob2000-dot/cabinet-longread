@@ -30,7 +30,7 @@
 }
 .brand::before {
   text-decoration: none;
-  content: "ЛК";
+  content: "yey";
   display: grid;
   place-items: center;
   width: 34px;
@@ -40,10 +40,10 @@
   color: var(--on-lime);
   border: 1px solid var(--on-lime);
   font-family: Manrope, Arial, sans-serif;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 800;
   line-height: 1;
-  letter-spacing: -1.1px;
+  letter-spacing: -0.2px;
   transition: transform var(--dur-short) var(--ease);
 }
 .brand:hover::before { transform: scale(1.25); }

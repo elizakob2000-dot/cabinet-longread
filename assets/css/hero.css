@@ -98,8 +98,8 @@
 .t2 { --x: 60%; --y: 20%; --r: 7deg;  --s: 1.1; }
 .t3 { --x: 8%;  --y: 50%; --r: -5deg; --s: 1.1; }
 
-/* добавочные: появляются с «выскоком», ушёл курсор — исчезают */
-.thing.extra { opacity: 0; scale: 0.4; transition: opacity 0.22s ease-out, scale 0.38s cubic-bezier(0.3, 1.6, 0.5, 1); }
+/* добавочные: появляются плавно, без выскока; ушёл курсор — так же плавно гаснут */
+.thing.extra { opacity: 0; scale: 0.4; transition: opacity 0.35s ease-out, scale 0.45s ease-out; }
 .thing.extra.on { opacity: 1; scale: 1; }
 
 /* готово: всё летит к центру и исчезает, на месте появляется плашка */
@@ -112,6 +112,10 @@
   transition: translate 0.55s cubic-bezier(0.6, 0, 0.9, 0.4), scale 0.55s cubic-bezier(0.6, 0, 0.9, 0.4), opacity 0.45s ease-in 0.1s;
 }
 
+/* пауза после плашки: сцена пустует, картинки в это время уже незаметно стоят на своих местах */
+.hero__stage.is-blank .thing,
+.hero__stage.is-blank .thing.extra.on { opacity: 0; }
+
 .hero__plate {
   position: absolute;
   inset: 0;
@@ -120,7 +124,8 @@
   align-items: center;
   justify-content: center;
   pointer-events: none;
-  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.3s ease-out;
 }
 .hero__plate a {
   display: inline-flex;
@@ -146,7 +151,7 @@
   fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round;
 }
 .hero__plate .icon { width: 0.7em; height: 0.7em; flex: none; }
-.hero__stage.is-done ~ .hero__plate { visibility: visible; }
+.hero__stage.is-done ~ .hero__plate { opacity: 1; }
 .hero__stage.is-done ~ .hero__plate a { pointer-events: auto; }
 .hero__stage.is-done ~ .hero__plate a { opacity: 1; scale: 1; transition: opacity 0.35s ease-out 0.4s, scale 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) 0.4s, background-color var(--dur-micro) var(--ease), color var(--dur-micro) var(--ease); }
 

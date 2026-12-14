@@ -1,6 +1,7 @@
 /* Первый экран. Пока курсор на картинках (или после касания, Enter, пробела), почты, сообщений и таблиц становится
    всё больше, а когда их набралось много, они схлопываются в плашку «Личный кабинет». Плашка держится несколько секунд,
-   потом всё возвращается и собирается заново, и так по кругу. Кнопка паузы останавливает цикл на кадре с плашкой.
+   потом тает: сцена коротко пустует, и картинки плавно собираются заново, и так по кругу. Кнопка паузы останавливает
+   цикл на кадре с плашкой.
    Первый раз картинки растут только пока курсор на них: ушёл раньше времени, и они по одной исчезают обратно.
    Прогресс p идёт от 0 до 1: чем он больше, тем больше картинок включено. */
 (function () {
@@ -17,11 +18,10 @@
 
   var UP = 2800;     /* мс от начала до плашки */
   var DOWN = 1100;   /* мс на возврат, если курсор ушёл раньше времени */
-  var RESET = 900;   /* мс на возврат после плашки */
   var HOLD = 4500;   /* мс держится плашка */
-  var REST = 1200;   /* мс передышки между кругами */
+  var GAP = 1400;    /* мс пустой паузы после плашки, прежде чем сборка пойдёт заново */
 
-  var state = 'idle';   /* idle | build | hold | reset | rest */
+  var state = 'idle';   /* idle | build | hold | gap */
   var p = 0, hover = false, auto = false, looping = false, paused = false, frozen = false;
   var holdLeft = 0, last = 0, raf = 0, visible = true, announced = false;
 
@@ -81,6 +81,7 @@
   }
   function enterHold() {
     state = 'hold'; p = 1; holdLeft = HOLD;
+    stage.classList.remove('is-blank');
     extras.forEach(function (li) { li.classList.add('on'); });
     stage.classList.add('is-active');
     setDone(true);
@@ -88,7 +89,14 @@
     if (coarse) auto = false;
     if (!announced && live) { live.textContent = 'Почта, мессенджеры и таблицы собрались в личный кабинет.'; announced = true; }
   }
-  function enterReset() { state = 'reset'; setDone(false); }
+  /* после плашки ничего не «вылетает» обратно: сцена пустеет, картинки в это время
+     незаметно распрямляются по своим местам, и после паузы сборка начинается заново */
+  function enterGap() {
+    state = 'gap'; p = 0; holdLeft = GAP;
+    stage.classList.add('is-blank');
+    paint();          /* добавочные гаснут */
+    setDone(false);   /* плашка тает */
+  }
   function frame(t) {
     raf = 0;
     if (!visible || paused) { last = 0; return; }
@@ -102,26 +110,23 @@
       else if (p <= 0 && !(hover || auto || looping)) { state = 'idle'; last = 0; return; }
     } else if (state === 'hold') {
       if (!frozen) holdLeft -= dt;
-      if (holdLeft <= 0) enterReset();
-    } else if (state === 'reset') {
-      p = Math.max(0, p - dt / RESET);
-      paint();
-      if (p <= 0) {
-        if (!(looping || hover || auto)) { state = 'idle'; last = 0; return; }
-        state = 'rest'; holdLeft = REST;   /* короткая передышка: видны три исходные картинки */
-      }
-    } else if (state === 'rest') {
+      if (holdLeft <= 0) enterGap();
+    } else if (state === 'gap') {
       holdLeft -= dt;
-      if (holdLeft <= 0) state = 'idle';
+      if (holdLeft <= 0) {
+        if (looping || hover || auto) { state = 'build'; stage.classList.remove('is-blank'); }
+        else { state = 'idle'; stage.classList.remove('is-blank'); last = 0; return; }
+      }
     }
     raf = requestAnimationFrame(frame);
   }
   function run() { if (!raf && !paused && visible) raf = requestAnimationFrame(frame); }
 
   function start(how) {
-    if (paused || state === 'hold' || state === 'reset' || state === 'rest') return;
+    if (paused || state === 'hold') return;
     if (how === 'hover') hover = true; else auto = true;
     if (reduced) { enterHold(); looping = false; return; }
+    if (state === 'gap') { holdLeft = Math.min(holdLeft, 250); return; }   /* нажали во время паузы — соберём заново побыстрее */
     run();
   }
   /* наведение запускает сцену только мышью и пером: палец, легший на сцену при прокрутке,
@@ -156,8 +161,10 @@
         enterHold(); looping = false; holdLeft = 1e9;
         if (live) live.textContent = 'Анимация остановлена.';
       } else {
-        auto = true; looping = true; hover = false;
-        state = 'reset'; setDone(false);
+        auto = true; looping = !coarse; hover = false;
+        stage.classList.add('is-blank');
+        p = 0; paint(); setDone(false);
+        state = 'gap'; holdLeft = GAP;
         if (live) live.textContent = 'Анимация запущена.';
         run();
       }
