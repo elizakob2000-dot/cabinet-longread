@@ -80,6 +80,21 @@
 .back-link:hover svg { transform: translateX(-3px); }
 .back-link:active { transform: translateY(1px); }
 
+/* метка «где ты»: видна в шапке вложенной страницы, даже если меню свернуто */
+.page-tag {
+  margin-left: var(--space-xs);
+  padding-left: var(--space-sm);
+  border-left: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+}
+@media (max-width: 700px) {
+  .page-tag { font-size: 12px; max-width: 40vw; overflow: hidden; text-overflow: ellipsis; }
+}
+
 /* на телефоне кнопка возврата компактнее, но остаётся видимой рядом с меню */
 @media (max-width: 700px) {
   .header-left { gap: var(--space-2xs); }
