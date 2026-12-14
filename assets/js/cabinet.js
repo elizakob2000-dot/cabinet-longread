@@ -26,6 +26,12 @@
   var SHIFT = [0, 6, 0, -4, 4, 0, -2];
   var auto = false, autoP = 0, anim = 0;
 
+  /* высота окна для расчётов сцены. На телефоне адресная строка прячется при
+     прокрутке, и innerHeight меняется прямо во время скролла — от этого прогресс
+     сцены «прыгал», а графика дёргалась. Высоту обновляем только при смене
+     ширины или ориентации, но не при движении адресной строки. */
+  var stableVH = innerHeight, lastW = innerWidth;
+
   function clamp(x) { return Math.max(0, Math.min(1, x)); }
   function ease(t) { return 1 - Math.pow(1 - t, 3); }
   function plural(n) {
@@ -87,7 +93,7 @@
     if (reduced) return 1;
     if (auto) return autoP;
     var r = scene.getBoundingClientRect();
-    var total = scene.offsetHeight - innerHeight;
+    var total = scene.offsetHeight - stableVH;
     return total > 0 ? clamp(-r.top / total) : 0;
   }
 
@@ -172,11 +178,17 @@
       requestAnimationFrame(function () { ticking = false; render(progress()); });
     }, { passive: true });
     go.addEventListener('click', function () {
-      scrollTo({ top: scene.offsetTop + scene.offsetHeight - innerHeight, behavior: 'smooth' });
+      scrollTo({ top: scene.offsetTop + scene.offsetHeight - stableVH, behavior: 'smooth' });
     });
   }
 
-  addEventListener('resize', measure);
+  addEventListener('resize', function () {
+    if (innerWidth !== lastW || Math.abs(innerHeight - stableVH) > 160) {
+      lastW = innerWidth;
+      stableVH = innerHeight;
+    }
+    measure();
+  });
   measure();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
 })();
