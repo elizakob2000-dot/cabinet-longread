@@ -214,7 +214,10 @@ html:not(.js) .hero__hint { display: none; }
   .hero__title { grid-column: 1 / -1; }
   .hero__scene { position: relative; left: auto; right: auto; top: auto; bottom: auto; grid-column: 1 / -1; height: 340px; margin-top: var(--space-xs); }
   .thing { --w: clamp(84px, 26vw, 140px); }
-  .hero__pause { position: static; grid-column: 1 / -1; justify-self: end; margin-right: 28px; }
+  /* подсказка уходит под сцену: не перекрывает картинки и их подписи */
+  .hero__hint { top: calc(100% + 12px); bottom: auto; pointer-events: auto; cursor: pointer; }
+  /* пауза опускается ниже освободившегося места под кнопкой */
+  .hero__pause { position: static; grid-column: 1 / -1; justify-self: end; margin-right: 28px; margin-top: 48px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

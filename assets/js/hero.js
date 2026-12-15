@@ -137,6 +137,10 @@
   });
   stage.addEventListener('pointerleave', function () { hover = false; run(); });
   stage.addEventListener('click', function () { start('auto'); });
+  /* на сенсорных экранах подсказка стоит под сценой: тап по ней тоже запускает сборку
+     (на компьютере она не ловит клики — pointer-events: none — и сцена работает как раньше) */
+  var hint = stage.querySelector('.hero__hint');
+  if (hint) hint.addEventListener('click', function () { start('auto'); });
   stage.addEventListener('keydown', function (e) {
     if (e.key !== 'Enter' && e.key !== ' ') return;
     e.preventDefault();
